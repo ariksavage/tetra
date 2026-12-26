@@ -22,6 +22,8 @@ export class PreferencesService {
   private values: { [key: string]: any } = {};
   private preferences = new BehaviorSubject<{ [key: string]: any }>({});
   private userId: number = 0;
+  /** The latest load of the account's preferences, settled once it has answered */
+  private loading: Promise<unknown> = Promise.resolve();
 
   constructor(
     private core: CoreService,
@@ -63,6 +65,22 @@ export class PreferencesService {
   }
 
   /**
+   * The names of every preference set so far.
+   */
+  keys(): Array<string> {
+    return Object.keys(this.values);
+  }
+
+  /**
+   * Resolves once the logged in user's preferences have loaded from the server
+   * (at once for anonymous visitors), for decisions that can't wait for the
+   * browser's cached copy to be corrected, eg. whether to show a page tour.
+   */
+  ready(): Promise<void> {
+    return this.loading.then(() => undefined, () => undefined);
+  }
+
+  /**
    * Save one preference.
    */
   set(key: string, value: any) {
@@ -78,7 +96,7 @@ export class PreferencesService {
    * The server's values win over what this browser had cached.
    */
   private fetch() {
-    return this.core.get('users', 'preferences').then((data: any) => {
+    return this.loading = this.core.get('users', 'preferences').then((data: any) => {
       if (data && data.preferences) {
         this.apply({ ...this.values, ...data.preferences });
       }
