@@ -1,0 +1,57 @@
+<div class="app-layout">
+  <div class="cookies-page" content>
+    @if (saved) {
+      <p class="cookies-status panel" role="status">Your cookie choices are saved.</p>
+    }
+
+    <div class="cookies-intro panel">
+      @if (optional.length) {
+        <p>Some cookies keep the site working and are always on. The others are up to you, and you can change your mind here at any time.</p>
+      } @else {
+        <p>This site only sets cookies it needs to work, so there’s nothing to accept or turn down. Here’s each one and what it’s for.</p>
+      }
+    </div>
+
+    @if (optional.length) {
+      <form class="cookies-form panel" (submit)="$event.preventDefault(); save()">
+        <h2>Your choices</h2>
+        @for (category of categories; track category.id) {
+          <label class="cookies-choice checkbox-label">
+            @if (category.required) {
+              <input type="checkbox" checked disabled>
+            } @else {
+              <input type="checkbox" [name]="category.id" [checked]="choices[category.id]" (change)="choices[category.id] = $any($event.target).checked">
+            }
+            <span><strong>{{category.label}}</strong> <span class="cookies-choice-note muted">{{category.description}}</span></span>
+          </label>
+        }
+        <p class="button-row">
+          <button class="save" type="submit">Save choices</button>
+        </p>
+      </form>
+    }
+
+    @for (category of categories; track category.id) {
+      @if (cookiesIn(category.id); as cookies) {
+        @if (cookies.length) {
+          <section class="cookies-category" [attr.aria-labelledby]="'cookies-' + category.id">
+            <h2 class="cookies-category-title" [id]="'cookies-' + category.id">{{category.label}}</h2>
+            <p class="cookies-category-description">{{category.description}}</p>
+            <ul class="cookies-list">
+              @for (cookie of cookies; track cookie.name) {
+                <li class="cookie panel">
+                  <h3 class="cookie-name"><code>{{cookie.name}}@if (cookie.prefix) {…}</code></h3>
+                  <p>{{cookie.purpose}}</p>
+                  <dl class="cookie-facts">
+                    <div><dt>Set by</dt> <dd>{{cookie.provider || 'This site'}}</dd></div>
+                    <div><dt>Kept for</dt> <dd>{{cookie.duration}}</dd></div>
+                  </dl>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+    }
+  </div>
+</div>

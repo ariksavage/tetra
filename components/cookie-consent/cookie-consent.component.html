@@ -1,9 +1,10 @@
-@if (open) {
-  <div class="consent-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-    <p class="consent-message">{{message}} Cookies needed for logging in are always used.</p>
-    <div class="consent-actions">
-      <button class="consent-decline" type="button" (click)="decline()">Decline</button>
-      <button class="consent-accept" type="button" (click)="accept()">Accept</button>
+@if (open && !onCookiesPage) {
+  <section class="consent-banner" role="region" aria-labelledby="consent-banner-title">
+    <h2 class="consent-title" id="consent-banner-title">Cookies</h2>
+    <p class="consent-message">{{ text() }} <a class="consent-more" [routerLink]="cookiesPath">Choose which, and see every cookie</a>.</p>
+    <div class="consent-actions button-row">
+      <button class="consent-accept" type="button" (click)="accept()">Allow all</button>
+      <button class="consent-decline" type="button" (click)="decline()">Necessary only</button>
     </div>
-  </div>
+  </section>
 }
