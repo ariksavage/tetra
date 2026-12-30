@@ -82,6 +82,22 @@ moved over.
    The admin role always keeps full control of users, roles and permissions, and no one can
    deactivate, delete or remove their own access to manage users, so the site can't be locked.
 
+9. **Cookies:** list every cookie the app sets with `provideCookiePolicy({ categories, cookies })`
+   (`@tetra/classes/cookie-policy`). Tetra adds its own (the login, the consent choice) and the
+   always-on "Necessary" category. Put `<div class="cookie-consent"></div>` once in the root
+   template: it asks about each optional category (**Allow all** / **Necessary only**) until the
+   visitor has decided on every one, and links to the Cookies page (`/cookies`), which lists every
+   cookie with a choice per category. Set optional cookies with `ConsentService.setOptional()`.
+10. **Page tours:** put `<div class="tour"></div>` once in the root template and
+    `<span class="tour-replay"></span>` (the "Page tour" button) in the footer. Configure with
+    `provideTours({ cookiePrefix, preferencePrefix, welcome })` (`@tetra/classes/tour`). A page
+    offers its tour once its content has loaded: `tours.offer('recipes', steps)`. Each step points
+    at a selector, and can prepare the page first (`before`), depend on it (`when`), or carry a
+    working example (`component`). A tour shows once per visitor: logged-in users are remembered
+    on their account (a user preference), anonymous visitors with a necessary cookie per tour.
+    The first tour anyone sees opens with the welcome card, and `?tour=1` shows a page's tour
+    again.
+
 ## Tetra Config (`tetra.json`)
 
 An app's **decisions** about how Tetra behaves, in `tetra.json` in the app's root, next to

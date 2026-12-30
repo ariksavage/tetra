@@ -1,0 +1,61 @@
+.cookies-page {
+  display: grid;
+  gap: var(--panel-gap, 1lh);
+  max-width: 50em;
+  margin: 0 auto;
+  padding: 1lh 1rem;
+
+  p {
+    margin: 0 0 .5lh;
+  }
+}
+
+.cookies-form h2,
+.cookies-category-title {
+  margin: 0 0 .5lh;
+}
+
+.cookies-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 1ex;
+  margin-bottom: .5lh;
+}
+
+.cookies-choice-note {
+  display: block;
+}
+
+.cookies-list {
+  display: grid;
+  gap: .5lh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cookie-name {
+  margin: 0 0 .25lh;
+  font-size: 1em;
+  overflow-wrap: anywhere;
+}
+
+.cookie-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2em;
+  margin: 0;
+
+  div {
+    display: flex;
+    gap: 1ex;
+  }
+
+  dt {
+    font-weight: bold;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

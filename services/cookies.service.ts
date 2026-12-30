@@ -37,6 +37,14 @@ export class CookiesService {
     return "";
   }
 
+  /** The names of every cookie this page can see */
+  names(): Array<string> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return [];
+    }
+    return document.cookie.split(';').map(cookie => cookie.split('=')[0].trim()).filter(Boolean);
+  }
+
   delete(cName: string) {
     this.set(cName, null, -100);
   }

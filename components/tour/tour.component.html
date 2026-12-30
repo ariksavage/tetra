@@ -1,0 +1,31 @@
+@if (state; as tour) {
+  <div class="tour-backdrop" [style.clip-path]="clip" (click)="close()"></div>
+  @if (hole) {
+    <div class="tour-spotlight" aria-hidden="true" [style.top.px]="hole.top" [style.left.px]="hole.left" [style.width.px]="hole.width" [style.height.px]="hole.height"></div>
+  }
+  <div #card class="tour-card" [ngClass]="placement" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text"
+       [style.top.px]="cardTop" [style.left.px]="cardLeft" [style.--arrow-offset]="arrowOffset + 'px'">
+    <span class="tour-arrow" aria-hidden="true"></span>
+    <p class="tour-count">{{tour.index + 1}} of {{tour.steps.length}}</p>
+    <h2 #title class="tour-title" id="tour-title" tabindex="-1">{{heading()}}</h2>
+    <div class="tour-text" id="tour-text">
+      @for (paragraph of paragraphs(); track $index) {
+        <p [innerHTML]="paragraph"></p>
+      }
+    </div>
+    @if (step()!.component; as extra) {
+      <div class="tour-extra">
+        <ng-container *ngComponentOutlet="extra; inputs: step()!.inputs || {}" />
+      </div>
+    }
+    <div class="tour-actions button-row">
+      <button type="button" class="tour-next primary" (click)="next()">{{last() ? 'Done' : 'Next'}}</button>
+      @if (tour.index > 0) {
+        <button type="button" class="tour-back" (click)="back()">Back</button>
+      }
+      @if (!last()) {
+        <button type="button" class="tour-close link" (click)="close()">Skip</button>
+      }
+    </div>
+  </div>
+}

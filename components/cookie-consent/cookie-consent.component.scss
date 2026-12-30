@@ -1,30 +1,39 @@
+// Sits over the bottom of the page until answered. Its colours are the theme's,
+// so it matches the app (--panel-*, --primary for the link).
 .consent-banner {
   position: fixed;
-  right: 1em;
-  bottom: 1em;
-  left: 1em;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
   z-index: 1000;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1em;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 60em;
+  max-width: 50em;
+  max-height: calc(100dvh - 2rem);
   margin: 0 auto;
-  border: 1px solid #000;
-  padding: 1em;
-  color: #000;
-  background: #fff;
-  box-shadow: 0 .25em 1em rgb(0 0 0 / 40%);
+  border: var(--panel-border, 1px solid #8a8a8a);
+  border-radius: var(--panel-radius, 4px);
+  padding: .75lh 1.25em;
+  color: var(--panel-text, #1f1f1f);
+  background: var(--body, #fff);
+  box-shadow: var(--panel-shadow, none), 0 .25em 1em rgb(0 0 0 / 30%);
+  overflow: auto;
+}
+
+.consent-title {
+  margin: 0 0 .25lh;
+  font-size: 1.15em;
 }
 
 .consent-message {
-  flex: 1 1 20em;
-  margin: 0;
+  margin: 0 0 .5lh;
+
+  a {
+    font-weight: bold;
+    color: inherit;
+  }
 }
 
 .consent-actions {
   display: flex;
-  flex: 0 0 auto;
-  gap: 1ex;
+  flex-wrap: wrap;
+  gap: .5em;
 }
