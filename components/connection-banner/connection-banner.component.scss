@@ -19,8 +19,8 @@
   align-items: center;
   gap: .25lh 1em;
   padding: .4lh 1em;
-  background: #b00020;
-  color: #fff;
+  background: var(--danger);
+  color: var(--danger-text);
   font-family: var(--font-ui, sans-serif);
 
   p {
@@ -40,17 +40,17 @@
   button {
     flex: none;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--danger-text);
     background: transparent;
     box-shadow: none;
-    color: #fff;
+    color: var(--danger-text);
 
     &:disabled {
       opacity: .7;
     }
 
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--danger-text);
       outline-offset: 2px;
     }
   }

@@ -7,7 +7,6 @@
  */
 :host {
   --label-top-space: 1lh;
-  --status-color: #000;
 
   display: block;
   position: relative;
@@ -18,10 +17,12 @@
   font-size: 1em;
 
   &.valid {
-    --status-color: green;
+    --status-color: var(--success);
 
     .input {
       border-width: 2px;
+      border-color: var(--status-color);
+      color: var(--status-color);
     }
 
     .label {
@@ -30,10 +31,12 @@
   }
 
   &.invalid {
-    --status-color: #f00;
+    --status-color: var(--danger);
 
     .input {
       border-width: 2px;
+      border-color: var(--status-color);
+      color: var(--status-color);
     }
 
     .label {
@@ -113,7 +116,7 @@
   margin: 0;
   opacity: 1;
   transition: font-size 0.3s, top 0.3s, left 0.3s, margin 0.3s, padding 0.3s, opacity 0.3s;
-  color: var(--status-color, inherit);
+  color: var(--status-color, var(--default-text));
   font-weight: bold;
   font-size: .8em;
   line-height: 1;
@@ -156,8 +159,8 @@
   max-width: 100%;
   padding: var(--input-pad-y) var(--input-pad-x);
   box-sizing: border-box;
-  border: 1px solid var(--status-color);
-  color: var(--status-color);
+  border: var(--input-border);
+  color: var(--input-text);
   font-size: 1em;
   line-height: var(--input-line-height);
 }
