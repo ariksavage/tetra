@@ -175,6 +175,18 @@ A migration is a class with `isComplete()` and `execute()`, in a file named
 `migrations/` first, then the app's, skipping any that are already complete, so every
 migration must be safe to meet again.
 
+## Checks
+
+Tetra keeps its own settings for its styles, templates and file dates. They come from the shared
+[harness](https://github.com/ariksavage/harness), and only warn. Tetra has no packages of its own,
+so run them from the root of an app that has the tools. Thyme does.
+
+| Command | Checks |
+| --- | --- |
+| `npx stylelint "tetra/**/*.scss"` | Styles: named colours and sizes, and the order of properties |
+| `npx eslint tetra` | Templates: accessibility, and no behaviour in the markup |
+| `cd tetra && node scripts/docblock-dates.mjs` | `@modified` dates that are out of date |
+
 ## Changing Tetra from an app
 
 1. In the app's `tetra/` folder, branch, make the change and commit it.
