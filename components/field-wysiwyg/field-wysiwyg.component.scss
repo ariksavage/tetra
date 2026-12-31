@@ -100,7 +100,7 @@ button {
     }
 
     // Focus state via class
-    div.is-focused .tox-tinymce {
+    .is-focused .tox-tinymce {
       border-color: var(--border);
 
       .tox-editor-header {
@@ -124,7 +124,7 @@ button {
   &.boxed ::ng-deep {
     .tox-tinymce,
     div:hover .tox-tinymce,
-    div.is-focused .tox-tinymce {
+    .is-focused .tox-tinymce {
       border: var(--input-border);
       border-radius: var(--input-radius, 3px);
 
@@ -139,7 +139,7 @@ button {
       }
     }
 
-    div.is-focused .tox-tinymce {
+    .is-focused .tox-tinymce {
       outline: var(--focus-ring, 2px solid currentColor);
       outline-offset: 1px;
     }
