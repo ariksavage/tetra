@@ -1,6 +1,16 @@
-import { ViewChild } from '@angular/core';
+/**
+ * The messages list, its button in the header, and the toast shown as each
+ * message arrives.
+ *
+ * Its button opens the list, and so does hovering over it. Pressing the button
+ * again, Escape, a click outside or dismissing every message closes it.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-06
+ * @modified 2026-12-31 by Arik Savage
+ */
 import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, ElementRef, HostListener, ViewChild } from '@angular/core';
 
 import { MessageService } from '@tetra/services/message.service';
 
@@ -14,6 +24,7 @@ import { MessageService } from '@tetra/services/message.service';
 })
 
 export class MessagesComponent {
+  @ViewChild('toggleButton') private toggleButton?: ElementRef<HTMLButtonElement>;
   _list: Array<any> = [];
   count: number = 0;
   open: boolean = false;
@@ -35,6 +46,16 @@ export class MessagesComponent {
   hideAll() {
     this.open = false;
     this.toggleOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    // A list that was only hovered never took the focus, so there is none to give back.
+    const pressedOpen = this.toggleOpen;
+    this.hideAll();
+    if (pressedOpen) {
+      this.toggleButton?.nativeElement.focus();
+    }
   }
 
   constructor(
@@ -113,6 +134,8 @@ export class MessagesComponent {
     })
     this.count = this._list.length;
     if (this.count == 0) {
+      // Its button is gone too, so nothing else could close it.
+      this.hideAll();
       this.cdRef.detectChanges();
     }
   }
@@ -120,6 +143,6 @@ export class MessagesComponent {
   clearList() {
     this._list = [];
     this.count = 0;
-    this.open = false;
+    this.hideAll();
   }
 }
