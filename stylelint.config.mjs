@@ -14,6 +14,9 @@ import propertyOrder from "./stylelint-property-order.mjs";
 /** The styles of single components. */
 const componentFiles = ["**/*.component.scss", "**/*.page.scss"];
 
+/** One file per kind of element. Its variants are grouped inside the element: button { &.icon { } }. */
+const elementFiles = ["styles/*.scss"];
+
 /** Raw colors belong here and nowhere else: the theme gives each CSS variable its default. */
 const colorFiles = ["styles/_theme.scss"];
 
@@ -84,6 +87,12 @@ export default {
     "scss/dollar-variable-pattern": ["^_?[a-z][a-z0-9]*(--?[a-z0-9]+)*$", { message: "Variable names are kebab-case." }],
   },
   overrides: [
+    {
+      files: elementFiles,
+      rules: {
+        "selector-no-qualifying-type": null,
+      },
+    },
     {
       files: componentFiles,
       rules: {

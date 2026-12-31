@@ -1,0 +1,22 @@
+/**
+ * Text: the page's, headings and links.
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(body) {
+  color: var(--default-text);
+  font-family: var(--font-body);
+}
+
+:where(h1, h2, h3, h4, legend) {
+  font-family: var(--font-heading);
+}
+
+:where(a) {
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

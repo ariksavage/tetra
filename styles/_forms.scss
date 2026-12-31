@@ -1,0 +1,114 @@
+/**
+ * Forms: fields, their labels, and how they are laid out.
+ *
+ *   label.inline      a label with its input inside, stacked
+ *   .checkbox-label   a checkbox and its text on one line
+ *   .checkbox-list    a list of checkbox-labels
+ *   .form-grid        fields side by side, wrapping on narrow screens
+ *   .filters          a row of filter fields above a list
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  max-width: 100%;
+  padding: var(--input-pad-y) var(--input-pad-x);
+  border: var(--input-border);
+  border-radius: var(--input-radius);
+  background: var(--input-background);
+  color: var(--input-text);
+  font: inherit;
+  line-height: var(--input-line-height);
+
+  // The page's font unless the app sets --input-font (see _theme.scss).
+  font-family: var(--input-font, inherit);
+}
+
+:where(input) {
+  &:where([type="checkbox"], [type="radio"]) {
+    accent-color: var(--primary);
+  }
+}
+
+:where(input, select, textarea) {
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+:where(fieldset) {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+:where(legend) {
+  padding: 0;
+  margin-bottom: 0.25lh;
+  font-weight: bold;
+}
+
+:where(label) {
+  // Its field is inside it, with the text above the field
+  &:where(.inline) {
+    display: block;
+    font-weight: bold;
+    font-size: 0.85em;
+    font-family: var(--font-ui);
+
+    :where(input, select, textarea) {
+      display: block;
+      width: 100%;
+      margin-top: 0.2lh;
+
+      // Full width including its padding and border, whatever the app's box-sizing.
+      box-sizing: border-box;
+      font-weight: normal;
+      font-size: 1rem;
+      font-family: var(--font-body);
+    }
+  }
+}
+
+:where(.checkbox-label) {
+  display: flex;
+  align-items: center;
+  gap: 0.5ex;
+  font-weight: bold;
+  font-size: 0.85em;
+  font-family: var(--font-ui);
+
+  :where(.muted) {
+    font-weight: normal;
+  }
+}
+
+:where(.checkbox-list) {
+  display: grid;
+  list-style: none;
+  gap: 0.25lh;
+  padding: 0;
+  margin: 0;
+}
+
+:where(.form-grid) {
+  display: grid;
+  align-items: end;
+  gap: 0.5lh 1em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+
+:where(.filters) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5lh 1em;
+  margin-bottom: 0.75lh;
+
+  :where(label) {
+    min-width: 12em;
+  }
+}

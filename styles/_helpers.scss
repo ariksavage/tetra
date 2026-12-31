@@ -1,0 +1,30 @@
+/**
+ * Small helpers, for any element. They load after the elements, so they win.
+ *
+ *   .muted     less important text
+ *   .empty     says that there is nothing to show
+ *   .sr-only   only for screen readers
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(.muted) {
+  opacity: 0.75;
+}
+
+:where(.empty) {
+  font-style: italic;
+}
+
+:where(.sr-only) {
+  clip-path: inset(50%);
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  white-space: nowrap;
+}
