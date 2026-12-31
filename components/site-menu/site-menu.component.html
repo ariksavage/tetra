@@ -8,6 +8,7 @@
   (click)="toggle()">
   <i class="fa-solid" [ngClass]="open ? 'fa-xmark' : 'fa-bars'" aria-hidden="true"></i>
 </button>
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- only notices links being followed, by mouse or keyboard; Escape closes the menu -->
 <div class="site-menu-panel" [id]="panelId" (click)="onPanelClick($event)">
   <div class="site-menu-scroll">
     <ng-content></ng-content>
