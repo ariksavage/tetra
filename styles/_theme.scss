@@ -11,7 +11,7 @@
  *
  * @author   Arik Savage
  * @since    2026-11-10
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 
 // The site menu (components/site-menu) collapses to a menu button below
@@ -63,6 +63,7 @@ $site-menu-breakpoint: 800px !default;
   --space: 1rem;
 
   // Form fields
+  --input-font-size: 1rem;
   --input-pad-x: 0.5em;
   --input-pad-y: 0.35em;
   --input-line-height: 1.4;
@@ -73,6 +74,9 @@ $site-menu-breakpoint: 800px !default;
   --font-heading: var(--font-body);
   --font-ui: var(--font-heading);
   --font-size-h4: 1.25rem;
+
+  // Large icons, such as the app menu's and those in lists
+  --icon-font-size: 24px;
 
   // Panels: the boxes pages are laid out in (see base.scss's .panel)
   --panel-background: var(--body-light);

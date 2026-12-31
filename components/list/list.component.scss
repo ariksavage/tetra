@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2026-11-10
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 :host {
   width: 90%;
@@ -58,7 +58,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 30px;
+      font-size: var(--icon-font-size);
     }
 
     .thumbnail {

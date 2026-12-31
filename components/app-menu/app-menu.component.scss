@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2025-01-13
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 :host {
   --fore: var(--default-text);
@@ -106,6 +106,6 @@
   align-self: flex-start;
   width: 36px;
   height: 36px;
-  font-size: 24px;
+  font-size: var(--icon-font-size);
   text-align: center;
 }

@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2026-11-10
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 .login-form {
   position: fixed;
@@ -25,12 +25,12 @@
 
   // Fixed line height so the label offset below (1lh of padding on the field) is predictable.
   .field {
-    font-size: 1rem;
+    font-size: var(--input-font-size);
     line-height: 1.2;
   }
 
   ::ng-deep .input {
-    font-size: 1rem;
+    font-size: var(--input-font-size);
     line-height: var(--input-line-height);
     font-family: inherit; // same face as the label, so baselines match
   }

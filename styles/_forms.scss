@@ -9,7 +9,7 @@
  *
  * @author   Arik Savage
  * @since    2026-12-30
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
   max-width: 100%;
@@ -67,7 +67,7 @@
       // Full width including its padding and border, whatever the app's box-sizing.
       box-sizing: border-box;
       font-weight: normal;
-      font-size: 1rem;
+      font-size: var(--input-font-size);
       font-family: var(--font-body);
     }
   }

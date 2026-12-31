@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2026-11-10
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2026-12-31 by Arik Savage
  */
 /* stylelint-disable selector-class-pattern */
 @use '../field/field.component';
@@ -27,7 +27,7 @@ textarea {
 
     // The toolbar appears here while the content has focus
     .inline-toolbar {
-      font-size: 1rem;
+      font-size: var(--input-font-size);
 
       ::ng-deep .tox-tinymce-inline {
         margin-top: .5lh;
