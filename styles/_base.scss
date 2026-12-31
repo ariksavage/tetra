@@ -114,6 +114,7 @@
   color: var(--input-text);
   font: inherit;
   line-height: var(--input-line-height);
+
   // The page's font unless the app sets --input-font (see theme.scss).
   font-family: var(--input-font, inherit);
 }
@@ -147,6 +148,7 @@
   display: block;
   width: 100%;
   margin-top: 0.2lh;
+
   // Full width including its padding and border, whatever the app's box-sizing.
   box-sizing: border-box;
   font-weight: normal;
@@ -262,7 +264,7 @@
 }
 
 :where(.sr-only) {
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   position: absolute;
   overflow: hidden;
   width: 1px;

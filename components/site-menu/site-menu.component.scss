@@ -19,6 +19,7 @@
 :host(.collapsed) {
   .site-menu-toggle {
     display: inline-flex;
+
     // Above the open menu, so the X is always there to close it.
     position: relative;
     z-index: 101;
@@ -57,8 +58,8 @@
   .site-menu-scroll ::ng-deep ul {
     display: flex;
     list-style: none;
-    flex-direction: column;
-    flex-wrap: nowrap;
+    flex-flow: column nowrap;
+
     // centre by default; start or end lines them up at a side.
     align-items: var(--site-menu-align, center);
     gap: .5lh;

@@ -34,6 +34,7 @@
     line-height: var(--input-line-height);
     font-family: inherit; // same face as the label, so baselines match
   }
+
   // The label's placement (inside the empty field, above once focused or
   // filled) comes from the field component, using the padding set above.
 }

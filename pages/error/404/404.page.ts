@@ -1,3 +1,10 @@
+/**
+ * The page shown when an address leads nowhere, or something went wrong.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { Page } from '@tetra/pages/page/page.component';
@@ -6,8 +13,7 @@ import { Page } from '@tetra/pages/page/page.component';
     selector: 'error-404',
     imports: [],
     templateUrl: './404.page.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './404.page.scss'
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ErrorPageComponent extends Page {
   public override title = '404: Error';

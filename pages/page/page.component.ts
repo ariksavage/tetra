@@ -1,3 +1,10 @@
+/**
+ * What every page shares: its title, its body class, and whether it needs a login.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-06
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, Subject, BehaviorSubject} from 'rxjs';
@@ -14,8 +21,7 @@ import { User } from '@tetra/classes/user';
     selector: 'app-page',
     imports: [],
     templateUrl: './page.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './page.component.scss'
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class Page {
   public title: string = 'Page Title';

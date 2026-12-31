@@ -124,11 +124,13 @@
 
 :host:has(.input:placeholder-shown):not(:focus-within) .label:not(.focus) {
   overflow: hidden;
+
   // Lined up with the text the input would show: inside its border, after
   // its padding, on the same line height.
   top: calc(var(--label-top-space) + var(--input-pad-y) + 1px);
   left: calc(var(--input-pad-x) + 1px);
   max-width: calc(100% - 2 * var(--input-pad-x));
+
   // Faded, but still a readable label: keeps 4.5:1 contrast on white.
   opacity: .75;
   font-weight: normal;
@@ -136,6 +138,7 @@
   line-height: var(--input-line-height);
   white-space: nowrap;
   text-overflow: ellipsis;
+
   // Clicks go through to the input underneath.
   pointer-events: none;
 }

@@ -1,11 +1,17 @@
+/**
+ * An icon, by its Font Awesome name.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { Component, Input, Renderer2, ElementRef } from '@angular/core';
 
 @Component({
   selector: '.icon',
   standalone: true,
   imports: [],
-  templateUrl: './icon.component.html',
-  styleUrl: './icon.component.scss'
+  templateUrl: './icon.component.html'
 })
 export class IconComponent {
   @Input() icon: string = '';

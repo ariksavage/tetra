@@ -11,8 +11,7 @@ import { Component } from '@angular/core';
   selector: 'div.filter-block',
   standalone: true,
   imports: [],
-  templateUrl: './filter-block.component.html',
-  styleUrl: './filter-block.component.scss'
+  templateUrl: './filter-block.component.html'
 })
 export class FilterBlockComponent {
 

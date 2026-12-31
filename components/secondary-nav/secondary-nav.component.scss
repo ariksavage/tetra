@@ -16,7 +16,7 @@
   &:focus-within {
     .nav-item {
       &.current {
-        border: none;
+        border: 0;
 
         // opacity: .8;
         border-top: 2px solid var(--primary);
