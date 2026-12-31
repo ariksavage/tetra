@@ -50,7 +50,7 @@ button {
 
       &:hover,
       &:focus {
-        outline-color: #ccc;
+        outline-color: var(--border);
       }
 
       // placeholder shown by the editor while empty

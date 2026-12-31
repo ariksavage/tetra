@@ -122,7 +122,7 @@
   right: 0;
   z-index: 15;
   max-height: 0;
-  background: #fff;
+  background: var(--panel-background);
   transition: maxheight .3s;
 
   &.open {

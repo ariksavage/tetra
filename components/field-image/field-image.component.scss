@@ -62,7 +62,7 @@ input {
   padding: 2lh 1em;
   padding-bottom: 50%;
   box-sizing: border-box;
-  border: 2px dashed #000;
+  border: 2px dashed var(--border-dark);
   border-radius: 1lh;
   font-size: 1em;
 }

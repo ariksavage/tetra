@@ -12,8 +12,8 @@
   width: 90vw;
   max-width: 400px;
   padding: 1lh 1em;
-  border: 1px solid #000;
-  background: #fff;
+  border: var(--panel-border);
+  background: var(--panel-background);
   box-shadow: 1ex 1ex 1em #000;
   transform: translate(-50%, -50%);
 }

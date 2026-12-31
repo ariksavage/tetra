@@ -10,14 +10,13 @@
 	gap: 1lh 2em;
 	grid-template-columns: repeat( auto-fit, minmax(450px, 1fr) );
 	padding: 1lh 1em;
-	background: #000;
 }
 
 section {
 	padding: 1lh 1em;
-	border: 1px solid #000;
+	border: var(--panel-border);
 	border-radius: 2em;
-	background: #ddd;
+	background: var(--panel-background);
 	box-shadow: 0 2px 1lh #000 inset;
 
 	h2 {
