@@ -1,3 +1,10 @@
+/**
+ * Tests the Access denied page.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AccessDeniedPageComponent } from './401.page';
@@ -30,5 +37,11 @@ describe('AccessDeniedPageComponent', () => {
     const fixture = TestBed.createComponent(AccessDeniedPageComponent);
     fixture.detectChanges();
     expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('has no message of its own', () => {
+    const fixture = TestBed.createComponent(AccessDeniedPageComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.error-message')).toBeNull();
   });
 });
