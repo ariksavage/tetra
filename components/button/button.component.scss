@@ -117,17 +117,6 @@
     --fore: var(--warning-text);
     --back: var(--warning);
   }
-
-  &.emboss {
-    color: rgb(0 0 0 / 60%);
-
-    &:hover,
-    &:focus-visible {
-      border: none;
-      background: transparent;
-      color: var(--back);
-    }
-  }
 }
 
 .button-content {

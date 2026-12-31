@@ -26,11 +26,11 @@
     height: 100%;
     padding: 2lh 1em;
     opacity: 0;
-    border-color: #fff;
+    border-color: var(--overlay-text);
     border-radius: 0;
-    box-shadow: 2px 2px 4px #000 inset, 2px 2px 4px #000;
-    color: #fff;
-    text-shadow: 2px 2px 0 #000;
+    box-shadow: 2px 2px 4px var(--overlay-shadow) inset, 2px 2px 4px var(--overlay-shadow);
+    color: var(--overlay-text);
+    text-shadow: 2px 2px 0 var(--overlay-shadow);
 
     &:hover,
     &:focus-within {

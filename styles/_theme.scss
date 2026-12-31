@@ -88,8 +88,17 @@ $site-menu-breakpoint: 800px !default;
   // The soft shadow under what floats over the page, such as the login box
   --shadow-color: rgb(0 0 0 / 30%);
 
-  // What dims the page behind a dialog (see _backdrop.scss)
+  // Darkens what it sits on a little, whatever color that is
+  --shade: rgb(0 0 0 / 20%);
+
+  // What dims the page behind a dialog (see _backdrop.scss), and around the
+  // part of it that a page tour points at
   --backdrop: rgb(0 0 0 / 30%);
+  --tour-dim: rgb(0 0 0 / 45%);
+
+  // Text over a photo, and the shadow that keeps it readable
+  --overlay-text: #ffffff;
+  --overlay-shadow: #000000;
 
   // Inputs, selects and textareas. Their font is the page's unless an app
   // sets --input-font (eg. to keep the browser's form font).

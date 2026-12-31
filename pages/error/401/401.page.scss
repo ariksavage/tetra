@@ -13,10 +13,9 @@
 }
 
 .page-title {
-  color: #fff;
+  color: var(--default-text);
   font-size: 5em;
   text-align: center;
-  text-shadow: 1px 1px 1px #000,  -1px 1px 1px #000,  -1px -1px 1px #000,  1px -1px 1px #000;
 }
 
 .error-message {
