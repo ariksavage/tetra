@@ -86,7 +86,7 @@ button {
 
     // Hover state
     div:hover .tox-tinymce {
-      border-color: var(--border, #ccc);
+      border-color: var(--border);
 
       .tox-editor-header {
         opacity: 1;
@@ -95,13 +95,13 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background) !important;
       }
     }
 
     // Focus state via class
     div.is-focused .tox-tinymce {
-      border-color: var(--border, #ccc);
+      border-color: var(--border);
 
       .tox-editor-header {
         opacity: 1;
@@ -110,7 +110,7 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background) !important;
       }
     }
   }
@@ -125,7 +125,7 @@ button {
     .tox-tinymce,
     div:hover .tox-tinymce,
     div.is-focused .tox-tinymce {
-      border: var(--input-border, 1px solid #ccc);
+      border: var(--input-border);
       border-radius: var(--input-radius, 3px);
 
       .tox-editor-header {
@@ -135,7 +135,7 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background) !important;
       }
     }
 

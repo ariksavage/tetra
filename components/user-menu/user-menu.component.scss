@@ -9,7 +9,7 @@
   overflow-y: auto;
   max-height: 80vh;
   padding: .3lh 1ex;
-  border: var(--panel-border, 1px solid #000);
+  border: var(--panel-border);
 }
 
 :host {
@@ -55,7 +55,7 @@
   right: 0;
   max-height: 0;
   padding: 0 1ex;
-  background: var(--panel-background, #fff);
+  background: var(--panel-background);
   box-shadow: var(--panel-shadow, none);
   transition: max-height .3s, padding .3s;
   color: var(--panel-text, inherit);
@@ -79,7 +79,7 @@
 .dropdown-group {
   padding-top: .5lh;
   margin-top: .75lh;
-  border-top: var(--table-rule, 1px solid #000);
+  border-top: var(--table-rule);
 
   .dropdown-item {
     margin-top: .25lh;

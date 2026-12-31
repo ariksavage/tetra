@@ -8,8 +8,8 @@
  */
 :host {
   --tour-dim: rgb(0 0 0 / 45%);
-  --tour-card-background: var(--body, #fff);
-  --tour-card-border: var(--border-dark, #1f1f1f);
+  --tour-card-background: var(--body);
+  --tour-card-border: var(--border-dark);
 }
 
 .tour-backdrop {
@@ -23,7 +23,7 @@
   position: fixed;
   z-index: 2001;
   border-radius: var(--panel-radius, 4px);
-  outline: 3px solid var(--primary, #1f4e79);
+  outline: 3px solid var(--primary);
   outline-offset: 0;
   pointer-events: none;
 }
@@ -43,7 +43,7 @@
   border-radius: var(--panel-radius, 4px);
   background: var(--tour-card-background);
   box-shadow: var(--panel-shadow, none), 0 .25em 1.5em rgb(0 0 0 / 35%);
-  color: var(--panel-text, #1f1f1f);
+  color: var(--panel-text);
   font-size: .95em;
 
   &.docked-top,

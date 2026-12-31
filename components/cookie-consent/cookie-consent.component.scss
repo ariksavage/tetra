@@ -19,11 +19,11 @@
   max-height: calc(100dvh - 2rem);
   padding: .75lh 1.25em;
   margin: 0 auto;
-  border: var(--panel-border, 1px solid #8a8a8a);
+  border: var(--panel-border);
   border-radius: var(--panel-radius, 4px);
-  background: var(--body, #fff);
+  background: var(--body);
   box-shadow: var(--panel-shadow, none), 0 .25em 1em rgb(0 0 0 / 30%);
-  color: var(--panel-text, #1f1f1f);
+  color: var(--panel-text);
 }
 
 .consent-title {
