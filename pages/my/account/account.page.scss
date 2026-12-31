@@ -28,7 +28,7 @@
   box-sizing: border-box;
   border: var(--panel-border);
   background: var(--panel-background);
-  box-shadow: 2px 2px 4px #000;
+  box-shadow: var(--panel-shadow);
 
   &.block {
     display: block;

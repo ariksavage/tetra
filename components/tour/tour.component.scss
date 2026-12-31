@@ -42,7 +42,7 @@
   border: 1px solid var(--tour-card-border);
   border-radius: var(--panel-radius, 4px);
   background: var(--tour-card-background);
-  box-shadow: var(--panel-shadow, none), 0 .25em 1.5em rgb(0 0 0 / 35%);
+  box-shadow: var(--panel-shadow), 0 .25em 1.5em var(--shadow-color);
   color: var(--panel-text);
   font-size: .95em;
 

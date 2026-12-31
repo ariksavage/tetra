@@ -79,9 +79,14 @@ $site-menu-breakpoint: 800px !default;
   --panel-text: var(--default-text);
   --panel-border: 1px solid var(--border);
   --panel-radius: 4px;
-  --panel-shadow: none;
+  // For no shadow, use `0 0 transparent`: some boxes add a shadow of their own
+  // after this one, and `none` in a list makes the browser drop them all.
+  --panel-shadow: 0 0 transparent;
   --panel-padding: 0.75lh 1em;
   --panel-gap: 1lh;
+
+  // The soft shadow under what floats over the page, such as the login box
+  --shadow-color: rgb(0 0 0 / 30%);
 
   // What dims the page behind a dialog (see _backdrop.scss)
   --backdrop: rgb(0 0 0 / 30%);

@@ -17,7 +17,7 @@ section {
 	border: var(--panel-border);
 	border-radius: 2em;
 	background: var(--panel-background);
-	box-shadow: 0 2px 1lh #000 inset;
+	box-shadow: var(--panel-shadow);
 
 	h2 {
 		flex: 0 0 100%;

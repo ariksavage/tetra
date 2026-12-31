@@ -22,7 +22,7 @@
   border: var(--panel-border);
   border-radius: var(--panel-radius, 4px);
   background: var(--body);
-  box-shadow: var(--panel-shadow, none), 0 .25em 1em rgb(0 0 0 / 30%);
+  box-shadow: var(--panel-shadow), 0 .25em 1em var(--shadow-color);
   color: var(--panel-text);
 }
 
