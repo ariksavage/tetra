@@ -18,15 +18,15 @@
 }
 
 .body {
+  overflow: hidden;
   max-height: 0;
   padding: 0 2em;
-  overflow: hidden;
   transition: max-height .5s linear;
 
 
   &.open {
+    overflow: auto;
     max-height: 100vh;
     padding: 0 2em 1em;
-    overflow: auto;
   }
 }

@@ -8,9 +8,9 @@
 
 .tour-backdrop {
   position: fixed;
+  inset: 0;
   z-index: 2000;
   background: var(--tour-dim);
-  inset: 0;
 }
 
 .tour-spotlight {
@@ -24,21 +24,21 @@
 
 .tour-card {
   position: fixed;
-  z-index: 2002;
-  box-sizing: border-box;
-  width: min(24rem, calc(100vw - 2rem));
-  max-height: calc(100dvh - 2rem);
-  margin: 0;
-  border: 1px solid var(--tour-card-border);
-  border-radius: var(--panel-radius, 4px);
-  padding: .75lh 1.25em;
-  font-size: .95em;
-  color: var(--panel-text, #1f1f1f);
-  background: var(--tour-card-background);
-  box-shadow: var(--panel-shadow, none), 0 .25em 1.5em rgb(0 0 0 / 35%);
 
   // The arrow sits outside the card's box.
   overflow: visible;
+  z-index: 2002;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: .75lh 1.25em;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--tour-card-border);
+  border-radius: var(--panel-radius, 4px);
+  background: var(--tour-card-background);
+  box-shadow: var(--panel-shadow, none), 0 .25em 1.5em rgb(0 0 0 / 35%);
+  color: var(--panel-text, #1f1f1f);
+  font-size: .95em;
 
   &.docked-top,
   &.docked-bottom,
@@ -49,8 +49,8 @@
 
 .tour-count {
   margin: 0 0 .25em;
-  font-size: .85em;
   opacity: .8;
+  font-size: .85em;
 }
 
 .tour-title {
@@ -85,15 +85,15 @@
 // A triangle on the card's edge pointing at the target. The border colour is
 // drawn by ::before, the fill by ::after, 1px further in.
 .tour-arrow {
-  position: absolute;
   display: none;
+  position: absolute;
   width: 0;
   height: 0;
 
   &::before,
   &::after {
-    content: "";
     position: absolute;
+    content: "";
     border: 11px solid transparent;
   }
 

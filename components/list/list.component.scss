@@ -5,9 +5,9 @@
 }
 
 .items {
-  margin: 0;
-  padding: 0;
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 .item {
@@ -15,9 +15,9 @@
   align-items: center;
   margin: 0 0 var(--space);
   border: 1px solid var(--border);
-  text-decoration: none;
-  color: inherit;
   background: var(--body-light);
+  color: inherit;
+  text-decoration: none;
 
   &.inactive {
     opacity: .7;
@@ -40,8 +40,8 @@
   }
 
   .icon-block {
-    position: relative;
     display: block;
+    position: relative;
     width: 60px;
     height: 60px;
     background: var(--neutral);
@@ -50,8 +50,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      font-size: 30px;
       transform: translate(-50%, -50%);
+      font-size: 30px;
     }
 
     .thumbnail {

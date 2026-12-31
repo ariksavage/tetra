@@ -16,20 +16,20 @@
 
   align-items: center;
   width: auto;
+  padding: .4em 1ex;
   border: 1px solid var(--back);
   border-radius: 0;
-  padding: .4em 1ex;
-  font-size: 1em;
-  text-decoration: none;
-  color: var(--fore);
   background: var(--back);
   transition: all .2s;
+  color: var(--fore);
+  font-size: 1em;
+  text-decoration: none;
 
   &:hover,
   &:focus-visible {
     border-color: var(--back);
-    color: var(--back);
     background: var(--fore);
+    color: var(--back);
   }
 
   &.small {
@@ -43,13 +43,13 @@
 
   &.outline {
     border-color: var(--fore);
-    color: var(--fore);
     background: transparent;
+    color: var(--fore);
 
     &:hover,
     &:focus-visible {
-      color: var(--back);
       background: var(--fore);
+      color: var(--back);
     }
   }
 
@@ -58,13 +58,13 @@
     width: 2em;
     height: 2em;
     border: 1px solid transparent;
-    color: var(--fore);
     background: transparent;
+    color: var(--fore);
 
     &:hover,
     &:focus-visible {
-      color: var(--back);
       background: var(--fore);
+      color: var(--back);
     }
 
     .icon,
@@ -119,8 +119,8 @@
     &:hover,
     &:focus-visible {
       border: none;
-      color: var(--back);
       background: transparent;
+      color: var(--back);
     }
   }
 }

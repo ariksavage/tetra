@@ -4,8 +4,8 @@
   left: 50%;
   width: 90vw;
   max-width: 400px;
-  border: 1px solid #000;
   padding: 1lh 1em;
+  border: 1px solid #000;
   background: #fff;
   box-shadow: 1ex 1ex 1em #000;
   transform: translate(-50%, -50%);
@@ -23,9 +23,9 @@
   }
 
   ::ng-deep .input {
-    font-family: inherit; // same face as the label, so baselines match
     font-size: 1rem;
     line-height: var(--input-line-height);
+    font-family: inherit; // same face as the label, so baselines match
   }
   // The label's placement (inside the empty field, above once focused or
   // filled) comes from the field component, using the padding set above.
@@ -34,8 +34,8 @@
 .login-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: .5lh 1em;
 }
 

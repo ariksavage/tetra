@@ -3,8 +3,8 @@
 
 editor,
 textarea {
-  width: 100%;
   overflow: auto;
+  width: 100%;
 }
 
 button {
@@ -22,8 +22,8 @@ button {
   &.inline {
     // Not the base field's inline flex row: as a flex item, an empty editor shrinks to nothing
     display: block;
-    margin: 0;
     padding-top: 0;
+    margin: 0;
 
     // The toolbar appears here while the content has focus
     .inline-toolbar {

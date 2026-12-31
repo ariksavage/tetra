@@ -5,8 +5,8 @@
   .label {
     display: inline-block;
     margin-right: 1em;
-    font-size: 1em;
     font-weight: bold;
+    font-size: 1em;
   }
 
   .input {
@@ -14,20 +14,20 @@
   }
 
   .toggle {
-    position: relative;
     display: inline-block;
+    position: relative;
+    overflow: hidden;
     width: 3em;
     height: 1.5em;
-    border-radius: 1em;
     padding: 1px;
+    border-radius: 1em;
     background: var(--error);
     box-shadow: 2px 2px 1px var(--default-text) inset;
-    overflow: hidden;
     transition: background .2s linear;
 
     &::before {
-      content: '';
       position: absolute;
+      content: '';
       top: 0;
       left: 0;
       z-index: 1;
@@ -37,11 +37,11 @@
     }
 
     .toggle-inner {
+      display: inline-block;
       position: absolute;
       top: 1px;
       left: 0;
       z-index: 2;
-      display: inline-block;
       width: 1.5em;
       height: 1.5em;
       border-radius: 1em;

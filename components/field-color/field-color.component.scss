@@ -22,9 +22,9 @@
 .color-picker {
   position: relative;
   flex: 0 1 auto;
+  padding-bottom: 100%;
   margin: 0 0 1em;
   border: 1px solid var(--border);
-  padding-bottom: 100%;
 
   .picker {
     position: absolute;

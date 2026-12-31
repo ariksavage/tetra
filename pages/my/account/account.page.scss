@@ -15,11 +15,11 @@
   display: flex;
   flex: 1 0 400px;
   flex-wrap: wrap;
-  box-sizing: border-box;
   width: calc(100% + 2ex);
-  margin: .5lh .5em;
-  border: 1px solid rgb(0 0 0 / 60%);
   padding: .5lh 1ex;
+  margin: .5lh .5em;
+  box-sizing: border-box;
+  border: 1px solid rgb(0 0 0 / 60%);
   background: #fff;
   box-shadow: 2px 2px 4px #000;
 
@@ -47,8 +47,8 @@
 
   .field {
     flex: 0 0 90%;
-    box-sizing: border-box;
     margin: 1lh 1ex;
+    box-sizing: border-box;
   }
 }
 

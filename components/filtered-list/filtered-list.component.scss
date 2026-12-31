@@ -5,9 +5,9 @@
 }
 
 .pagination {
-  margin: 0;
-  padding: 0;
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 
   li {
     display: inline-block;
@@ -16,18 +16,18 @@
 }
 
 :host {
-  position: relative;
   display: grid;
+  position: relative;
+  overflow: hidden;
   gap: calc( 2 * var(--space))  var(--space);
   grid-template:
     'summary pagination'
     'items filters';
-  grid-template-columns: 3fr auto;
   grid-template-rows: auto 1fr;
-  box-sizing: border-box;
+  grid-template-columns: 3fr auto;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .summary {
@@ -49,8 +49,8 @@
   margin:0;
 
   ul {
-    margin: 0;
     padding: 0;
+    margin: 0;
   }
 
   button {
@@ -65,18 +65,18 @@
 
 .items {
   position: relative;
+  overflow: auto;
   align-self: start;
   grid-area: items;
-  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  margin: 0;
   padding: 0 0 40vh;
-  overflow: auto;
+  margin: 0;
+  box-sizing: border-box;
 
   .loading {
-    font-size: 2em;
     list-style-type: none;
+    font-size: 2em;
 
     // position: absolute;
     // top: 50%;
@@ -87,13 +87,13 @@
 }
 
 .filters {
+  overflow: auto;
   align-self: flex-start;
   grid-area: filters;
-  box-sizing: border-box;
   height: 100%;
-  margin: 0;
   padding: 0 0 40vh;
-  overflow: auto;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 .items-per-page {

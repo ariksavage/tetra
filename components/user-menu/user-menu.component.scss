@@ -1,8 +1,8 @@
 %open-dropdown {
-  max-height: 80vh;
   overflow-y: auto;
-  border: var(--panel-border, 1px solid #000);
+  max-height: 80vh;
   padding: .3lh 1ex;
+  border: var(--panel-border, 1px solid #000);
 }
 
 :host {
@@ -18,12 +18,12 @@
 .toggle {
   // Centre the icon exactly (flex ignores the template's stray spaces).
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   align-self: flex-end;
   border: none;
-  font-size: 1em;
   background: transparent;
+  font-size: 1em;
 
   &:hover,
   &:focus-visible {
@@ -41,23 +41,23 @@
 }
 
 .dropdown-content {
+  display: block;
   position: absolute;
+  overflow: hidden;
   top: 100%;
   right: 0;
-  display: block;
   max-height: 0;
   padding: 0 1ex;
   background: var(--panel-background, #fff);
-  color: var(--panel-text, inherit);
   box-shadow: var(--panel-shadow, none);
-  overflow: hidden;
   transition: max-height .3s, padding .3s;
+  color: var(--panel-text, inherit);
 }
 
 .dropdown-list {
-  margin: 0;
-  padding: 0;
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 .dropdown-item {
@@ -70,8 +70,8 @@
 }
 
 .dropdown-group {
-  margin-top: .75lh;
   padding-top: .5lh;
+  margin-top: .75lh;
   border-top: var(--table-rule, 1px solid #000);
 
   .dropdown-item {
@@ -81,10 +81,10 @@
 
 .dropdown-heading {
   display: block;
-  font-family: var(--font-ui, inherit);
-  font-size: .8em;
+  opacity: .75;
   font-weight: bold;
+  font-size: .8em;
+  font-family: var(--font-ui, inherit);
   text-transform: uppercase;
   letter-spacing: .05em;
-  opacity: .75;
 }

@@ -1,14 +1,14 @@
 :host {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  max-width: 100%;
-  margin: 0 0 1lh;
-  padding-top: var(--label-top-space);
-  font-size: 1em;
-
   --label-top-space: 1lh;
   --status-color: #000;
+
+  display: block;
+  position: relative;
+  max-width: 100%;
+  padding-top: var(--label-top-space);
+  margin: 0 0 1lh;
+  box-sizing: border-box;
+  font-size: 1em;
 
   &.valid {
     --status-color: green;
@@ -102,30 +102,30 @@
   top: 0;
   left: 0;
   z-index: 5;
-  margin: 0;
   padding: 0;
-  font-size: .8em;
-  font-weight: bold;
-  line-height: 1;
-  color: var(--status-color, inherit);
+  margin: 0;
   opacity: 1;
   transition: font-size 0.3s, top 0.3s, left 0.3s, margin 0.3s, padding 0.3s, opacity 0.3s;
+  color: var(--status-color, inherit);
+  font-weight: bold;
+  font-size: .8em;
+  line-height: 1;
 }
 
 :host:has(.input:placeholder-shown):not(:focus-within) .label:not(.focus) {
+  overflow: hidden;
   // Lined up with the text the input would show: inside its border, after
   // its padding, on the same line height.
   top: calc(var(--label-top-space) + var(--input-pad-y) + 1px);
   left: calc(var(--input-pad-x) + 1px);
   max-width: calc(100% - 2 * var(--input-pad-x));
-  overflow: hidden;
-  font-size: 1em;
+  // Faded, but still a readable label: keeps 4.5:1 contrast on white.
+  opacity: .75;
   font-weight: normal;
+  font-size: 1em;
   line-height: var(--input-line-height);
   white-space: nowrap;
   text-overflow: ellipsis;
-  // Faded, but still a readable label: keeps 4.5:1 contrast on white.
-  opacity: .75;
   // Clicks go through to the input underneath.
   pointer-events: none;
 }
@@ -145,20 +145,20 @@
 }
 
 .input {
-  box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   padding: var(--input-pad-y) var(--input-pad-x);
-  line-height: var(--input-line-height);
+  box-sizing: border-box;
   border: 1px solid var(--status-color);
-  font-size: 1em;
   color: var(--status-color);
+  font-size: 1em;
+  line-height: var(--input-line-height);
 }
 
 .error {
   margin: .4em 0 0;
-  font-size: .8em;
   color: var(--danger);
+  font-size: .8em;
 }
 
 textarea {

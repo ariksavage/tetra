@@ -6,10 +6,10 @@
 .messages-toggle {
   // Centre the icon exactly (flex ignores the template's stray spaces).
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   z-index: 15;
+  justify-content: center;
+  align-items: center;
   border: none;
   font-size: 1em;
 
@@ -20,8 +20,8 @@
   }
 
   &::after {
-    content: '';
     position: absolute;
+    content: '';
     top: 100%;
     left: 0;
 
@@ -38,11 +38,11 @@
     width: 1.5em;
     border: 1px solid var(--color-secondary);
     border-radius: 100%;
+    background: var(--color-accent);
+    color: var(--color-secondary);
     font-size: .5em;
     line-height: 1.5em;
     text-align: center;
-    color: var(--color-secondary);
-    background: var(--color-accent);
   }
 }
 
@@ -62,14 +62,14 @@
 // beside it reach the page underneath.
 .toast {
   display: flex;
-  gap: 1ex;
   align-items: flex-start;
+  gap: 1ex;
+  padding: .5lh 1ex .5lh 1em;
   border: 1px solid var(--border-dark);
   border-left-width: 6px;
-  padding: .5lh 1ex .5lh 1em;
   background: var(--body-light, #fff);
-  color: var(--default-text);
   box-shadow: 4px 4px 0 var(--border-dark);
+  color: var(--default-text);
   pointer-events: auto;
 
   &.error {
@@ -88,11 +88,11 @@
 
 .dismiss-btn {
   flex: 0 0 auto;
-  border: 0;
   padding: .1lh .6ex;
+  cursor: pointer;
+  border: 0;
   background: transparent;
   color: inherit;
-  cursor: pointer;
 
   &:hover,
   &:focus-visible {
@@ -110,12 +110,12 @@
 
 .messages-inner {
   position: absolute;
+  overflow: hidden;
   top: 100%;
   right: 0;
   z-index: 15;
   max-height: 0;
   background: #fff;
-  overflow: hidden;
   transition: maxheight .3s;
 
   &.open {
@@ -125,15 +125,15 @@
 }
 
 .messages {
-  margin: 0;
-  padding: 0 0 1lh;
   list-style-type: none;
+  padding: 0 0 1lh;
+  margin: 0;
 }
 
 .message,
 .none {
-  margin: 1lh 0;
   padding: 0 1em;
+  margin: 1lh 0;
 
   + .message {
     margin: 0 0 1lh;

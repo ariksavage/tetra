@@ -4,12 +4,12 @@
 
 .tab-list {
   display: flex;
+  list-style-type: none;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  margin: 0;
   padding: 0;
-  list-style-type: none;
+  margin: 0;
 }
 
 .tab-item {
@@ -24,7 +24,7 @@
 
 .tab {
   border: none;
-  font-size: 1em;
-  color: inherit;
   background: transparent;
+  color: inherit;
+  font-size: 1em;
 }

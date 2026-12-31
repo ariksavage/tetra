@@ -1,10 +1,10 @@
 
 
 :host {
-  border-right: 1px solid var(--border);
-
   --fore: var(--default-text);
   --back: var(--body);
+
+  border-right: 1px solid var(--border);
 
   &:hover {
     .item-title {
@@ -20,51 +20,51 @@
 }
 
 .items {
+  display: flex;
   position: relative;
   position: absolute;
+  overflow: hidden;
+  list-style-type: none;
   left: 0;
   z-index: 9;
-  display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   width: 100%;
   max-width: 0;
   height: 100%;
-  margin: 0;
   padding: 0;
-  background: var(--body);
-  overflow: hidden;
-  transition: max-width 1s;
-  list-style-type: none;
+  margin: 0;
   border-right: 1px solid var(--border);
+  background: var(--body);
+  transition: max-width 1s;
 
   @include global.screen-sm-up {
     position: relative;
     max-width: 100%;
-    border: none;
     padding: var(--space) 0;
+    border: none;
     background: transparent;
   }
 }
 
 .item {
   position: relative;
-  box-sizing: border-box;
   width: 100%;
-  margin-top: 1em;
   padding: 0 var(--space);
-  color: var(--fore);
+  margin-top: 1em;
+  box-sizing: border-box;
   background: var(--back);
+  color: var(--fore);
 
   &:hover {
-    color: var(--primary-text);
     background: var(--primary);
+    color: var(--primary-text);
   }
 
   &.current {
-    color: var(--primary-text);
     background: var(--primary);
+    color: var(--primary-text);
   }
 }
 
@@ -72,14 +72,14 @@
   display: flex;
   align-items: center;
   width: 100%;
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .item-title {
-  white-space: nowrap;
   overflow: hidden;
   transition: max-width 1s;
+  white-space: nowrap;
 
   @include global.screen-sm-up {
     max-width: 0;
@@ -88,19 +88,19 @@
   // Create a margin, unaffected by max-width
   &::after,
   &::before {
-    content: '';
     display: inline-block;
+    content: '';
     width: 1ex;
   }
 }
 
 .icon {
   display: flex;
+  place-content: center center;
   align-items: center;
   align-self: flex-start;
   width: 36px;
   height: 36px;
   font-size: 24px;
   text-align: center;
-  place-content: center center;
 }

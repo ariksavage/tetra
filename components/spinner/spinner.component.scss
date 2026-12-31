@@ -1,13 +1,13 @@
 /* adapted from https://loading.io */
 
 :host {
-  position: relative;
   display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
   width: 3em;
   height: 3em;
-  vertical-align: middle;
   background: var(--body);
-  overflow: hidden;
 
   &.absolute {
     position: absolute;
@@ -78,8 +78,8 @@
 
   .block {
     position: absolute;
-    box-sizing: content-box;
     width: 15%;
+    box-sizing: content-box;
   }
 
   .block-1 {
