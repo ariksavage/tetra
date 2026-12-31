@@ -44,7 +44,7 @@
   background: var(--body);
   transition: max-width 1s;
 
-  @include global.screen-sm-up {
+  @media (width >= 600px) {
     position: relative;
     max-width: 100%;
     padding: var(--space) 0;
@@ -86,7 +86,7 @@
   transition: max-width 1s;
   white-space: nowrap;
 
-  @include global.screen-sm-up {
+  @media (width >= 600px) {
     max-width: 0;
   }
 

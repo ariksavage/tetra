@@ -5,6 +5,8 @@
  * @since    2025-01-13
  * @modified 2026-12-30 by Arik Savage
  */
+@use '../../styles/backdrop';
+
 :host {
   &.large {
     .popup-window {

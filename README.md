@@ -25,6 +25,7 @@ moved over.
 | `app/`, `classes/`, `components/`, `guards/`, `pages/`, `services/`, `testing/` | The Angular half, imported as `@tetra/...`. |
 | `styles/_theme.scss` | Default values for every CSS variable Tetra's components read. |
 | `styles/_base.scss` | Base styles for forms, inputs, buttons, tables and panels, built on the theme. |
+| `styles/_backdrop.scss` | What dims and blurs the page behind a dialog. Its color is `--backdrop`. |
 | `tetra.schema.json` | Every Tetra Config setting (`tetra.json`), with its default. |
 | `scripts/check-tetra-json.mjs` | Checks an app's `tetra.json` against the schema. |
 
