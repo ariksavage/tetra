@@ -1,50 +1,55 @@
-// Tetra's base styles: forms, inputs, buttons, tables and panels, for Tetra's
-// own pages (login, account, admin) and any app page that wants them.
-//
-// Two rules make these easy to live with:
-//
-// 1. Everything reads the theme variables in theme.scss, so an app restyles
-//    all of it by setting colours and fonts on :root:
-//
-//      :root { --font-body: Georgia, serif; --panel-shadow: 4px 4px 0 #000; }
-//
-// 2. Every selector is wrapped in :where(), which has no specificity. Any
-//    rule an app writes, even a bare `button { }`, beats these, so an app can
-//    replace a piece outright without !important or matching selectors.
-//
-//   @use 'tetra/styles/theme';
-//   @use 'tetra/styles/base';
-//
-// The class names here are Tetra's shared page vocabulary. Tetra's pages use
-// them, so an app that styles these classes styles those pages too:
-//
-//   .panel          a box of content
-//   .button-row     buttons side by side
-//   .data-table     a table of records (wrap it in .table-wrap to scroll)
-//   .filters        a row of filter fields above a list
-//   label.inline    a label with its input inside, stacked
-//   .checkbox-label a checkbox and its text on one line
-//   .checkbox-list  a list of checkbox-labels
-//   .muted, .empty, .sr-only, .danger (on a button)
-//   .icon           an icon-only button; its icon is centred
-//
-// And for the site's header:
-//
-//   header.site-header        the header: its title, then the rest
-//     .site-title             the site's name or logo
-//     .site-header-main       the menu and icons, kept together: beside the
-//                             title while they fit, below it when they don't
-//                             (a narrow phone, or a long site name)
-//       nav.site-menu         the main menu (components/site-menu); collapsed
-//                             to its menu button, it comes last
-//       .header-tools         messages, the account menu and other icons,
-//                             at the right edge
-//   header.site-header.title-truncate
-//                             one row: the title is cut short with an
-//                             ellipsis instead (tetra.json's
-//                             "header": {"longTitle": "truncate"}, applied by
-//                             components/site-header)
-
+/**
+ * Tetra's base styles: forms, inputs, buttons, tables and panels, for Tetra's
+ * own pages (login, account, admin) and any app page that wants them.
+ *
+ * Two rules make these easy to live with:
+ *
+ * 1. Everything reads the theme variables in theme.scss, so an app restyles
+ *    all of it by setting colours and fonts on :root:
+ *
+ *      :root { --font-body: Georgia, serif; --panel-shadow: 4px 4px 0 #000; }
+ *
+ * 2. Every selector is wrapped in :where(), which has no specificity. Any
+ *    rule an app writes, even a bare `button { }`, beats these, so an app can
+ *    replace a piece outright without !important or matching selectors.
+ *
+ *   @use 'tetra/styles/theme';
+ *   @use 'tetra/styles/base';
+ *
+ * The class names here are Tetra's shared page vocabulary. Tetra's pages use
+ * them, so an app that styles these classes styles those pages too:
+ *
+ *   .panel          a box of content
+ *   .button-row     buttons side by side
+ *   .data-table     a table of records (wrap it in .table-wrap to scroll)
+ *   .filters        a row of filter fields above a list
+ *   label.inline    a label with its input inside, stacked
+ *   .checkbox-label a checkbox and its text on one line
+ *   .checkbox-list  a list of checkbox-labels
+ *   .muted, .empty, .sr-only, .danger (on a button)
+ *   .icon           an icon-only button; its icon is centred
+ *
+ * And for the site's header:
+ *
+ *   header.site-header        the header: its title, then the rest
+ *     .site-title             the site's name or logo
+ *     .site-header-main       the menu and icons, kept together: beside the
+ *                             title while they fit, below it when they don't
+ *                             (a narrow phone, or a long site name)
+ *       nav.site-menu         the main menu (components/site-menu); collapsed
+ *                             to its menu button, it comes last
+ *       .header-tools         messages, the account menu and other icons,
+ *                             at the right edge
+ *   header.site-header.title-truncate
+ *                             one row: the title is cut short with an
+ *                             ellipsis instead (tetra.json's
+ *                             "header": {"longTitle": "truncate"}, applied by
+ *                             components/site-header)
+ *
+ * @author   Arik Savage
+ * @since    2026-11-11
+ * @modified 2026-12-30 by Arik Savage
+ */
 :where(body) {
   color: var(--default-text);
   font-family: var(--font-body);
