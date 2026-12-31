@@ -1,0 +1,30 @@
+/**
+ * A flat icon: an icon-only button with no border or background of its own,
+ * such as show password or the header's account button.
+ *
+ * In a component: @use '../../styles/flat-icon'; then @extend %flat-icon;
+ * It is stronger than an app's own button { }, which would bring the border
+ * back. An app sets how it looks on hover with --flat-icon-hover-background
+ * and --flat-icon-hover-color.
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+%flat-icon {
+  // Centre the icon exactly (flex ignores the template's stray spaces).
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  font-size: 1em;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--flat-icon-hover-background);
+
+    // A variable cannot hold "inherit", which is the theme's default, so it is repeated here.
+    color: var(--flat-icon-hover-color, inherit);
+  }
+}

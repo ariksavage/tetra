@@ -5,26 +5,18 @@
  * @since    2026-11-10
  * @modified 2026-12-30 by Arik Savage
  */
+@use '../../styles/flat-icon';
+
 :host {
   justify-self: flex-end;
   margin-left: auto;
 }
 
 .messages-toggle {
-  // Centre the icon exactly (flex ignores the template's stray spaces).
-  display: inline-flex;
+  @extend %flat-icon;
+
   position: relative;
   z-index: 15;
-  justify-content: center;
-  align-items: center;
-  border: 0;
-  font-size: 1em;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
 
   &::after {
     position: absolute;
@@ -94,18 +86,12 @@
 }
 
 .dismiss-btn {
+  @extend %flat-icon;
+
   flex: 0 0 auto;
   padding: .1lh .6ex;
   cursor: pointer;
-  border: 0;
-  background: transparent;
   color: inherit;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
 }
 
 @keyframes toast-in {

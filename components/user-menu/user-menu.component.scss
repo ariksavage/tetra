@@ -5,6 +5,8 @@
  * @since    2026-11-10
  * @modified 2026-12-30 by Arik Savage
  */
+@use '../../styles/flat-icon';
+
 %open-dropdown {
   overflow-y: auto;
   max-height: 80vh;
@@ -23,20 +25,9 @@
 }
 
 .toggle {
-  // Centre the icon exactly (flex ignores the template's stray spaces).
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  align-self: flex-end;
-  border: 0;
-  background: transparent;
-  font-size: 1em;
+  @extend %flat-icon;
 
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
+  align-self: flex-end;
 }
 
 .dropdown {
