@@ -1,3 +1,10 @@
+/**
+ * Tests the rich text field, with a stand-in for the TinyMCE editor.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { TestBed } from '@angular/core/testing';
 import { Component, forwardRef, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -51,8 +58,8 @@ describe('FieldWysiwygComponent', () => {
     fixture.componentInstance.ngOnChanges({
       styles: { currentValue: fixture.componentInstance.styles, previousValue: [], firstChange: false, isFirstChange: () => false }
     });
-    expect(fixture.componentInstance.editorConfig.style_formats).toHaveLength(1);
-    expect(fixture.componentInstance.editorConfig.style_formats[0].title).toBe('Ingredient');
+    expect(fixture.componentInstance.editorConfig['style_formats']).toHaveLength(1);
+    expect(fixture.componentInstance.editorConfig['style_formats'][0].title).toBe('Ingredient');
   });
 
   it('should inject css into content_style', () => {
@@ -63,7 +70,7 @@ describe('FieldWysiwygComponent', () => {
     fixture.componentInstance.ngOnChanges({
       styles: { currentValue: fixture.componentInstance.styles, previousValue: [], firstChange: false, isFirstChange: () => false }
     });
-    expect(fixture.componentInstance.editorConfig.content_style).toContain('.ingredient { color: red; }');
+    expect(fixture.componentInstance.editorConfig['content_style']).toContain('.ingredient { color: red; }');
   });
 
   it('should update model on editor change', () => {
