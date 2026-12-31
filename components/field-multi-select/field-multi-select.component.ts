@@ -1,13 +1,22 @@
-import { Component, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+/**
+ * A field that holds several items, picked from a list or created.
+ *
+ * @author   Arik Savage
+ * @since    2025-04-02
+ * @modified 2026-12-30 by Arik Savage
+ */
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 // import { FieldComponent } from '../field/field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
-		standalone: true,
+    standalone: true,
     selector: '.field.multi-select',
     imports: [CommonModule, FormsModule],
     templateUrl: './field-multi-select.component.html',
+    // The list closes a moment after the focus leaves. Angular 22 does not look for such changes by default.
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './field-multi-select.component.scss'
 })
 export class FieldMultiSelectComponent {

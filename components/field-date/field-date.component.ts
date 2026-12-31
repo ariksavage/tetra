@@ -1,13 +1,22 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+/**
+ * A date field: month, day and year apart.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-06
+ * @modified 2026-12-30 by Arik Savage
+ */
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 // import { FieldComponent } from '@tetra/components/field/field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
-	standalone: true,
+  standalone: true,
   selector: '.field.date',
   imports: [ CommonModule, FormsModule ],
   templateUrl: './field-date.component.html',
+  // The date can arrive later, and is picked up by a timer. Angular 22 does not look for such changes by default.
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './field-date.component.scss'
 })
 export class FieldDateComponent implements OnInit{
