@@ -1,4 +1,4 @@
 <label class="label select" >{{label}}</label>
-<select class="input" [(ngModel)]="model" (change)="onChange($event)">
+<select class="input" [(ngModel)]="model" (change)="onChangeEvent($event)">
   <option *ngFor="let option of options" [value]="itemValue(option)">{{itemLabel(option)}}</option>
 </select>

@@ -23,8 +23,10 @@ export class FieldPriceComponent extends FieldComponent {
   @Input() max: number|null = null;
   @Input() step: number|null = 0.05;
 
-  onChange(e: any) {
-    this.model = parseFloat(this.model).toFixed(2);
-    this.update();
+  /** Rounds the price once it is final. An empty price is no price, not "NaN". */
+  override onChangeEvent(e: any) {
+    const price = parseFloat(this.model);
+    this.model = Number.isNaN(price) ? null : price.toFixed(2);
+    super.onChangeEvent(e);
   }
 }
