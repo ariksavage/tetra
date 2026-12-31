@@ -67,6 +67,8 @@ export default {
     ],
     "declaration-no-important": true,
     "selector-max-id": 0,
+    // <editor> is TinyMCE's own element.
+    "selector-type-no-unknown": [true, { ignore: ["custom-elements"], ignoreTypes: ["editor"] }],
     // div.card is tied to one element. input[type="radio"] is fine.
     "selector-no-qualifying-type": [true, { ignore: ["attribute"] }],
     "max-nesting-depth": 4,
