@@ -1,4 +1,4 @@
-<button *ngIf="button" class="toggle-btn" (click)="toggle()" [title]="title">
+<button #toggleButton *ngIf="button" class="toggle-btn" (click)="toggle()" [title]="title">
   <ng-content select="[button]"></ng-content>
 </button>
 <div #popupWindow [id]="id" class="popup-window" [ngClass]="{'show': open}">
@@ -14,4 +14,5 @@
     <ng-content select="[footer]"></ng-content>
   </div>
 </div>
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- Escape closes it too -->
 <div #popupBackDrop [id]="id + '-backdrop'" class="popup-backdrop" [ngClass]="{'show': open}" (click)="toggle()"></div>
