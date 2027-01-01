@@ -7,7 +7,8 @@
  */
 @use '../../styles/flat-icon';
 
-%open-dropdown {
+/** The menu while it shows. A mixin, because Sass cannot extend from inside a media query. */
+@mixin open-dropdown {
   visibility: visible;
   overflow-y: auto;
   max-height: 80vh;
@@ -16,11 +17,14 @@
 }
 
 :host {
-  z-index: 20;
+  z-index: 50; // over anything on the page, under the site menu
 
-  &:hover:not(.dismissed) {
-    .dropdown-content {
-      @extend %open-dropdown;
+  // A tap also counts as hovering, and on a small screen only the button opens the menu.
+  @media (hover: hover) and (width > 600px) {
+    &:hover:not(.dismissed) {
+      .dropdown-content {
+        @include open-dropdown;
+      }
     }
   }
 }
@@ -34,7 +38,7 @@
 .dropdown {
   &.open {
     .dropdown-content {
-      @extend %open-dropdown;
+      @include open-dropdown;
     }
   }
 }
@@ -48,12 +52,20 @@
   overflow: hidden;
   top: 100%;
   right: 0;
+
+  // A third of the screen, but never too narrow to read
+  width: clamp(16em, 33vw, 500px);
   max-height: 0;
   padding: 0 1ex;
+  box-sizing: border-box;
   background: var(--panel-background);
   box-shadow: var(--panel-shadow, none);
   transition: max-height .3s, padding .3s, visibility .3s;
   color: var(--panel-text, inherit);
+
+  @media (width <= 600px) {
+    width: 100%;
+  }
 }
 
 .dropdown-list {

@@ -2,12 +2,13 @@
  * The messages list, its button in the header, and the toast shown as each
  * message arrives.
  *
- * Its button opens the list, and so does hovering over it. Pressing the button
- * again, Escape, a click outside or dismissing every message closes it.
+ * Its button opens the list, and so does a mouse over it, except on a small
+ * screen. Pressing the button again, Escape, a click outside or dismissing every
+ * message closes it.
  *
  * @author   Arik Savage
  * @since    2025-01-06
- * @modified 2026-12-31 by Arik Savage
+ * @modified 2027-01-01 by Arik Savage
  */
 import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef, ElementRef, HostListener, ViewChild } from '@angular/core';
@@ -31,19 +32,39 @@ export class MessagesComponent {
   toggleOpen: boolean = false;
   toastMessage: any = null;
 
+  /** Up to this width, in pixels, the list fills the screen and only its button opens it. */
+  private readonly smallScreen = 600;
+  /** How long the mouse may take to cross from the button to the list, in milliseconds. */
+  private readonly hoverGrace = 300;
+  private hoverTimer?: ReturnType<typeof setTimeout>;
+
   toggle() {
-    this.toggleOpen = !this.toggleOpen;
+    if (this.toggleOpen) {
+      this.hideAll();
+    } else {
+      this.toggleOpen = true;
+    }
   }
 
-  show() {
+  /** A tap also counts as entering, so this listens to a mouse only. */
+  onPointerEnter(event: PointerEvent) {
+    if (event.pointerType !== 'mouse' || window.innerWidth <= this.smallScreen) {
+      return;
+    }
+    clearTimeout(this.hoverTimer);
     this.open = true;
   }
 
-  hide() {
-    this.open = false;
+  onPointerLeave() {
+    clearTimeout(this.hoverTimer);
+    this.hoverTimer = setTimeout(() => {
+      this.open = false;
+      this.cdRef.markForCheck();
+    }, this.hoverGrace);
   }
 
   hideAll() {
+    clearTimeout(this.hoverTimer);
     this.open = false;
     this.toggleOpen = false;
   }
@@ -110,6 +131,10 @@ export class MessagesComponent {
 
   ngAfterViewInit() {
     this.cdRef.detectChanges();
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.hoverTimer);
   }
 
   detectChanges() {

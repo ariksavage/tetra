@@ -1,11 +1,10 @@
 @if (count > 0) {
-  <!-- eslint-disable-next-line @angular-eslint/template/mouse-events-have-key-events -- pressing the button opens the list; opening it on focus would get in the way of tabbing past -->
-  <button #toggleButton type="button" class="messages-toggle icon" (click)="toggle()" (mouseover)="show()" (mouseout)="hide()" [attr.aria-expanded]="open || toggleOpen" [attr.aria-label]="count + (count == 1 ? ' message' : ' messages')">
+  <button #toggleButton type="button" class="messages-toggle icon" (click)="toggle()" (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()" [attr.aria-expanded]="open || toggleOpen" [attr.aria-label]="count + (count == 1 ? ' message' : ' messages')">
     <i class="fa-solid fa-message" aria-hidden="true"></i>
     <span class="badge" aria-hidden="true">{{count}}</span>
   </button>
 }
-<div class="messages-inner" [ngClass]="{'open': open || toggleOpen}">
+<div class="messages-inner" [ngClass]="{'open': open || toggleOpen}" (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()">
   @if (count > 1) {
     <button type="button" class="dismiss-all" (click)="clearList()">Dismiss all</button>
   }

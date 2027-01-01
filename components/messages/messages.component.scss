@@ -18,18 +18,6 @@
   position: relative;
   z-index: 15;
 
-  &::after {
-    position: absolute;
-    content: '';
-    top: 100%;
-    left: 0;
-
-    // display: none;
-    z-index: -10;
-    width: 100%;
-    height: 400%;
-  }
-
   .badge {
     position: absolute;
     right: 0;
@@ -108,12 +96,20 @@
   overflow: hidden;
   top: 100%;
   right: 0;
-  z-index: 15;
+  z-index: 50; // over anything on the page, under the site menu
+
+  // A third of the screen, but never too narrow to read
+  width: clamp(16em, 33vw, 500px);
   max-height: 0;
+  box-sizing: border-box;
   background: var(--panel-background);
 
   @media (prefers-reduced-motion: no-preference) {
     transition: max-height .3s, visibility .3s;
+  }
+
+  @media (width <= 600px) {
+    width: 100%;
   }
 
   &.open {

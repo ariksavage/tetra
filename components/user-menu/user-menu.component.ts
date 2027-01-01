@@ -1,6 +1,7 @@
 /**
  * The account menu in the header. Pressing its button opens it, and so does
- * hovering. Following a link, pressing the button again or Escape closes it.
+ * hovering, except on a small or touch screen. Following a link, pressing the
+ * button again or Escape closes it.
  *
  * @author   Arik Savage
  * @since    2025-01-09
@@ -59,8 +60,12 @@ export class UserMenuComponent {
   }
 
   toggle() {
-    this.open = !this.open;
-    this.dismissed = false;
+    if (this.open) {
+      this.close();
+    } else {
+      this.open = true;
+      this.dismissed = false;
+    }
   }
 
   close() {

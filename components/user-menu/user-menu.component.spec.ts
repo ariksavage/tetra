@@ -47,6 +47,14 @@ describe('UserMenuComponent', () => {
     expect(isOpen()).toBe(false);
   });
 
+  // Hovering shows it as well, so closing has to win over the pointer.
+  it('closes from its button while the pointer is still over it', () => {
+    send(element, new MouseEvent('mouseenter'));
+    click('.toggle');
+    click('.toggle');
+    expect(element.classList).toContain('dismissed');
+  });
+
   it('closes when one of its links is followed', () => {
     click('.toggle');
     click('.dropdown-link');
