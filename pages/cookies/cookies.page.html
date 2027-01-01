@@ -13,14 +13,15 @@
     </div>
 
     @if (optional.length) {
-      <form class="cookies-form panel" (submit)="$event.preventDefault(); save()">
+      <form class="cookies-form panel" (submit)="onSubmit($event)">
         <h2>Your choices</h2>
         @for (category of categories; track category.id) {
+          <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -- its field is inside the label, where this check cannot see into an @if -->
           <label class="cookies-choice checkbox-label">
             @if (category.required) {
               <input type="checkbox" checked disabled>
             } @else {
-              <input type="checkbox" [name]="category.id" [checked]="choices[category.id]" (change)="choices[category.id] = $any($event.target).checked">
+              <input type="checkbox" [name]="category.id" [checked]="choices[category.id]" (change)="choose(category.id, $event)">
             }
             <span><strong>{{category.label}}</strong> <span class="cookies-choice-note muted">{{category.description}}</span></span>
           </label>
