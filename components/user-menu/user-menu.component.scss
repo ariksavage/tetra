@@ -3,11 +3,12 @@
  *
  * @author   Arik Savage
  * @since    2026-11-10
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2027-01-01 by Arik Savage
  */
 @use '../../styles/flat-icon';
 
 %open-dropdown {
+  visibility: visible;
   overflow-y: auto;
   max-height: 80vh;
   padding: .3lh 1ex;
@@ -17,7 +18,7 @@
 :host {
   z-index: 20;
 
-  &:hover {
+  &:hover:not(.dismissed) {
     .dropdown-content {
       @extend %open-dropdown;
     }
@@ -40,6 +41,9 @@
 
 .dropdown-content {
   display: block;
+
+  // Without this, the keyboard and screen readers still find the links in the closed menu.
+  visibility: hidden;
   position: absolute;
   overflow: hidden;
   top: 100%;
@@ -48,7 +52,7 @@
   padding: 0 1ex;
   background: var(--panel-background);
   box-shadow: var(--panel-shadow, none);
-  transition: max-height .3s, padding .3s;
+  transition: max-height .3s, padding .3s, visibility .3s;
   color: var(--panel-text, inherit);
 }
 

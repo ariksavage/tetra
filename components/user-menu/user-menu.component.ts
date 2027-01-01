@@ -1,4 +1,12 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+/**
+ * The account menu in the header. Pressing its button opens it, and so does
+ * hovering. Following a link, pressing the button again or Escape closes it.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-09
+ * @modified 2027-01-01 by Arik Savage
+ */
+import { Component, ChangeDetectionStrategy, ElementRef, HostBinding, HostListener, ViewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import {  UserService  } from '@tetra/services/user.service';
@@ -16,6 +24,9 @@ import { ADMIN_MENU_ITEMS, visibleMenuItems } from './admin-menu-items';
 export class UserMenuComponent {
   user?: User;
   open: boolean = false;
+  /** Keeps a closed menu closed while the pointer is still over it, as hovering would show it again. */
+  @HostBinding('class.dismissed') dismissed: boolean = false;
+  @ViewChild('toggleButton') private toggleButton?: ElementRef<HTMLButtonElement>;
   readonly items: UserMenuItem[] = inject(USER_MENU_ITEMS);
   readonly adminPages: UserMenuItem[] = inject(ADMIN_MENU_ITEMS);
 
@@ -43,10 +54,32 @@ export class UserMenuComponent {
   logout(event?: Event) {
     // The link has a real href for accessibility, but logging out happens in the app.
     event?.preventDefault();
-    this.open = false;
+    this.close();
     this.userService.logout();
   }
+
   toggle() {
     this.open = !this.open;
+    this.dismissed = false;
+  }
+
+  close() {
+    this.open = false;
+    this.dismissed = true;
+  }
+
+  @HostListener('mouseenter')
+  onPointerEnter() {
+    this.dismissed = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    // A menu that was only hovered never took the focus, so there is none to give back.
+    const pressedOpen = this.open;
+    this.close();
+    if (pressedOpen) {
+      this.toggleButton?.nativeElement.focus();
+    }
   }
 }

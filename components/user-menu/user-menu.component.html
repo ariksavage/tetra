@@ -1,4 +1,4 @@
-<button type="button" class="toggle btn icon" [ngClass]="{'open': open}" (click)="toggle()" [attr.aria-expanded]="open" aria-label="Account menu"><i class="icon fa-user" [ngClass]="{'fa-solid': loggedIn(), 'fa-regular': !loggedIn()}" aria-hidden="true"></i></button>
+<button #toggleButton type="button" class="toggle btn icon" [ngClass]="{'open': open}" (click)="toggle()" [attr.aria-expanded]="open" aria-label="Account menu"><i class="icon fa-user" [ngClass]="{'fa-solid': loggedIn(), 'fa-regular': !loggedIn()}" aria-hidden="true"></i></button>
 <nav class="dropdown" [ngClass]="{'open': open}">
   <div class="dropdown-content">
     @if (loggedIn() && user) {
@@ -7,23 +7,23 @@
     <ul class="dropdown-list">
       @if (!loggedIn()) {
         <li class="dropdown-item login">
-          <a class="dropdown-link" routerLink="/login" (click)="open = false">Log In</a>
+          <a class="dropdown-link" routerLink="/login" (click)="close()">Log In</a>
         </li>
       }
       @if (loggedIn() && user) {
         <li class="dropdown-item my-account">
-          <a class="dropdown-link" routerLink="/my/account" (click)="open = false">My Account</a>
+          <a class="dropdown-link" routerLink="/my/account" (click)="close()">My Account</a>
         </li>
         @if (user.hasPermission('api_keys', 'VIEW')) {
           <li class="dropdown-item api-keys">
-            <a class="dropdown-link" routerLink="/my/api-keys" (click)="open = false">API keys</a>
+            <a class="dropdown-link" routerLink="/my/api-keys" (click)="close()">API keys</a>
           </li>
         }
       }
       @for (item of items; track item.route) {
         @if (canSee(item)) {
           <li class="dropdown-item {{item.key ?? ''}}">
-            <a class="dropdown-link" [routerLink]="item.route" (click)="open = false">{{item.label}}</a>
+            <a class="dropdown-link" [routerLink]="item.route" (click)="close()">{{item.label}}</a>
           </li>
         }
       }
@@ -33,7 +33,7 @@
           <ul class="dropdown-list" aria-labelledby="user-menu-admin">
             @for (item of adminItems(); track item.route) {
               <li class="dropdown-item {{item.key ?? ''}}">
-                <a class="dropdown-link" [routerLink]="item.route" (click)="open = false">{{item.label}}</a>
+                <a class="dropdown-link" [routerLink]="item.route" (click)="close()">{{item.label}}</a>
               </li>
             }
           </ul>
