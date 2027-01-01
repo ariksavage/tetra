@@ -3,9 +3,16 @@
  *
  * @author   Arik Savage
  * @since    2025-04-15
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2027-01-01 by Arik Savage
  */
 @use '../field/field.component';
+
+.group {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
 
 .options {
   list-style-type: none;
@@ -14,6 +21,7 @@
 }
 
 .option {
+  position: relative;
   padding: .5lh 1ex;
   margin-bottom: .5lh;
   cursor: pointer;
@@ -23,8 +31,15 @@
     margin: 0;
     border-bottom: 0;
   }
+
+  &:has(.radio:focus-visible) {
+    outline: var(--focus-ring);
+  }
 }
 
+// Drawn as an icon. The real one is only see-through: with display: none the
+// keyboard could not reach it.
 .radio {
-  display: none;
+  position: absolute;
+  opacity: 0;
 }

@@ -1,3 +1,13 @@
+/**
+ * Radio buttons drawn as icons: one named group, for choosing one of a few options.
+ *
+ * The radios take [name] for Angular's forms and [attr.name] for the browser,
+ * which needs it to move between them with the arrow keys.
+ *
+ * @author   Arik Savage
+ * @since    2025-04-04
+ * @modified 2027-01-01 by Arik Savage
+ */
 import { Component, Input } from '@angular/core';
 import { FieldComponent } from '../field/field.component';
 import { FormsModule } from '@angular/forms';
