@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2025-01-06
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2027-01-01 by Arik Savage
  */
 @use '../field/field.component';
 
@@ -40,6 +40,12 @@
     width: 100%;
     height: 100%;
     opacity: 0;
+  }
+
+  // The picker itself cannot be seen, so its swatch shows the focus.
+  &:has(.picker:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 

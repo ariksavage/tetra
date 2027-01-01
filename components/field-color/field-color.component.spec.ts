@@ -3,7 +3,7 @@
  *
  * @author   Arik Savage
  * @since    2025-01-06
- * @modified 2026-12-30 by Arik Savage
+ * @modified 2027-01-01 by Arik Savage
  */
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -55,5 +55,15 @@ describe('FieldColorComponent', () => {
     component.onEnter.subscribe(entered);
     fixture.nativeElement.querySelector('input.hex').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     expect(entered).toHaveBeenCalledTimes(1);
+  });
+
+  it('names both of its inputs, each with an id of its own', () => {
+    fixture.componentRef.setInput('label', 'Border');
+    fixture.detectChanges();
+    const hex = fixture.nativeElement.querySelector('input.hex');
+    const picker = fixture.nativeElement.querySelector('input.picker');
+    expect(hex.labels[0].textContent).toBe('Border');
+    expect(picker.getAttribute('aria-label')).toBe('Border, color picker');
+    expect(picker.id).not.toBe(hex.id);
   });
 });

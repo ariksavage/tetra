@@ -1,7 +1,7 @@
-<label class="label">{{label}}</label>
+<label class="label" [attr.for]="id()">{{label}}</label>
 <div class="input">
   <div class="color-picker" [ngClass]="{'none': !model}"  [style.background]="model">
-    <input class="picker" type="color" [(ngModel)]="model" [attr.id]="id()" (change)="onChangeEvent($event)"/>
+    <input class="picker" type="color" [(ngModel)]="model" [attr.aria-label]="(label ? label + ', ' : '') + 'color picker'" (change)="onChangeEvent($event)"/>
   </div>
   <input class="hex" placeholder="#FFFFFF" type="text" [(ngModel)]="model"  [attr.id]="id()" (change)="onChangeEvent($event)" (keydown)="onKeyDownEvent($event)"/>
 </div>
