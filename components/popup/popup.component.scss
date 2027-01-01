@@ -1,4 +1,11 @@
-
+/**
+ * Styles for the popup window and its backdrop.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-13
+ * @modified 2026-12-30 by Arik Savage
+ */
+@use '../../styles/backdrop';
 
 :host {
   &.large {
@@ -12,18 +19,18 @@
 }
 
 .popup-window {
+  display: none;
   position: fixed;
+  overflow: hidden;
   top: 50%;
   left: 50%;
   z-index: 30;
-  display: none;
   flex-direction: column;
   max-width: 80vw;
   max-height: 80vh;
-  border: 1px solid var(--border);
   padding: 0 var(--space);
+  border: 1px solid var(--border);
   background: var(--body);
-  overflow: hidden;
   transform: translate(-50%, -50%);
 
   &.show {
@@ -34,9 +41,9 @@
 .popup-header {
   // position: relative;
   flex: 0 1 auto;
-  box-sizing: border-box;
   width: 100%;
   padding: var(--space) 1em 0 0;
+  box-sizing: border-box;
 }
 
 .popup-title {
@@ -47,28 +54,28 @@
   position: absolute;
   top: var(--space);
   right: var(--space);
-  border: 0;
   padding:0;
+  border: 0;
+  background: transparent;
   font-size: 1em;
   text-align: center;
-  background: transparent;
 }
 
 .popup-content {
+  overflow: hidden;
   flex: 1 0 auto;
-  box-sizing: border-box;
   width: 100%;
   padding: var(--space) 0;
-  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .popup-footer {
   display: flex;
   flex: 0 1 auto;
   justify-content: space-around;
-  box-sizing: border-box;
   width: 100%;
   padding-bottom: var(--space);
+  box-sizing: border-box;
 
   >* {
     &:only-child {
@@ -80,8 +87,8 @@
 .popup-backdrop {
   @extend %backdrop;
 
-  z-index: 29;
   display: none;
+  z-index: 29;
 
   &.show {
     display: block;

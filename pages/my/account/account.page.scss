@@ -1,3 +1,10 @@
+/**
+ * Styles for the My Account page.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 .account-details {
   display: flex;
   flex-wrap: wrap;
@@ -15,13 +22,13 @@
   display: flex;
   flex: 1 0 400px;
   flex-wrap: wrap;
-  box-sizing: border-box;
   width: calc(100% + 2ex);
-  margin: .5lh .5em;
-  border: 1px solid rgb(0 0 0 / 60%);
   padding: .5lh 1ex;
-  background: #fff;
-  box-shadow: 2px 2px 4px #000;
+  margin: .5lh .5em;
+  box-sizing: border-box;
+  border: var(--panel-border);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
 
   &.block {
     display: block;
@@ -47,8 +54,8 @@
 
   .field {
     flex: 0 0 90%;
-    box-sizing: border-box;
     margin: 1lh 1ex;
+    box-sizing: border-box;
   }
 }
 

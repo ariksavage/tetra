@@ -1,0 +1,16 @@
+/**
+ * What covers the page behind a dialog: it dims and blurs the page a little.
+ *
+ * In a component: @use '../../styles/backdrop'; then @extend %backdrop;
+ * An app changes the color with --backdrop.
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+%backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  backdrop-filter: blur(2px);
+}

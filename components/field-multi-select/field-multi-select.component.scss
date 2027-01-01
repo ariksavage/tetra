@@ -1,3 +1,10 @@
+/**
+ * Styles for the multi-select field: the chosen items, the filter and its options.
+ *
+ * @author   Arik Savage
+ * @since    2025-04-02
+ * @modified 2026-12-30 by Arik Savage
+ */
 .label {
   display: block;
   margin: 0 1ex .5em 0;
@@ -5,18 +12,18 @@
 
 .existing {
   display: flex;
-  flex-wrap: wrap;
-  margin: 0 0 1em;
-  padding: 0;
   list-style-type: none;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0 0 1em;
 
   .item {
     display: inline-block;
+    overflow: hidden;
     max-width: 18ex;
     margin-left: 1ex;
-    text-overflow: ellipsis;
     white-space: nowrap;
-    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -24,23 +31,23 @@
   position: relative;
 
   .filter {
-    box-sizing: border-box;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .options {
     position: absolute;
+    overflow: hidden;
+    overflow: auto;
+    list-style-type: none;
     top: 100%;
     z-index: 20;
     width: 100%;
     max-height: 7em;
+    padding: 0 1ex;
     margin: 0;
     border: 1px solid var(--border);
-    padding: 0 1ex;
     background: var(--body);
-    overflow: hidden;
-    overflow: auto;
-    list-style-type: none;
   }
 
   &.up {
@@ -51,22 +58,22 @@
   }
 
   .option {
-    margin: .5em 0 0;
     padding: 0 1ex;
+    margin: .5em 0 0;
 
 
     button {
       width: 100%;
-      border: none;
+      border: 0;
+      background: transparent;
       font-size: 1em;
       text-align: left;
-      background: transparent;
 
       &:hover,
       &:focus-visible {
-        color: var(--primary-text);
-        background: var(--primary);
         cursor:pointer;
+        background: var(--primary);
+        color: var(--primary-text);
       }
     }
   }

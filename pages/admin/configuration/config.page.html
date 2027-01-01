@@ -6,6 +6,7 @@
         <p class="muted">These come from the app's <code>tetra.json</code> (or Tetra's defaults). A value saved here is this site's own and wins; <strong>Use app default</strong> removes it again.</p>
         @for (setting of settings; track setting.path) {
           <div class="config-item setting" [class.changed]="settingChanged(setting)" [class.invalid]="!settingValid(setting)">
+            <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -- its field is inside the label, where this check cannot see into an @if -->
             <label class="inline">{{setting.label}}
               @if (setting.options) {
                 <select [name]="setting.path" [(ngModel)]="setting.draft">
@@ -30,7 +31,7 @@
             <div class="button-row">
               @if (settingChanged(setting)) {
                 <button type="button" class="primary" [disabled]="!settingValid(setting) || saving" (click)="saveSetting(setting)">Save for this site</button>
-                <button type="button" [disabled]="saving" (click)="setting.draft = setting.value">Discard</button>
+                <button type="button" [disabled]="saving" (click)="discard(setting)">Discard</button>
               }
               @if (setting.source === 'site' && !settingChanged(setting)) {
                 <button type="button" [disabled]="saving" (click)="useAppDefault(setting)">Use app default</button>

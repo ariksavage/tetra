@@ -1,6 +1,17 @@
-import { ViewChild } from '@angular/core';
+/**
+ * The messages list, its button in the header, and the toast shown as each
+ * message arrives.
+ *
+ * Its button opens the list, and so does a mouse over it, except on a small
+ * screen. Pressing the button again, Escape, a click outside or dismissing every
+ * message closes it.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-06
+ * @modified 2027-01-01 by Arik Savage
+ */
 import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ChangeDetectorRef, ElementRef, HostListener, ViewChild } from '@angular/core';
 
 import { MessageService } from '@tetra/services/message.service';
 
@@ -14,27 +25,58 @@ import { MessageService } from '@tetra/services/message.service';
 })
 
 export class MessagesComponent {
+  @ViewChild('toggleButton') private toggleButton?: ElementRef<HTMLButtonElement>;
   _list: Array<any> = [];
   count: number = 0;
   open: boolean = false;
   toggleOpen: boolean = false;
   toastMessage: any = null;
 
+  /** Up to this width, in pixels, the list fills the screen and only its button opens it. */
+  private readonly smallScreen = 600;
+  /** How long the mouse may take to cross from the button to the list, in milliseconds. */
+  private readonly hoverGrace = 300;
+  private hoverTimer?: ReturnType<typeof setTimeout>;
+
   toggle() {
-    this.toggleOpen = !this.toggleOpen;
+    if (this.toggleOpen) {
+      this.hideAll();
+    } else {
+      this.toggleOpen = true;
+    }
   }
 
-  show() {
+  /** A tap also counts as entering, so this listens to a mouse only. */
+  onPointerEnter(event: PointerEvent) {
+    if (event.pointerType !== 'mouse' || window.innerWidth <= this.smallScreen) {
+      return;
+    }
+    clearTimeout(this.hoverTimer);
     this.open = true;
   }
 
-  hide() {
-    this.open = false;
+  onPointerLeave() {
+    clearTimeout(this.hoverTimer);
+    this.hoverTimer = setTimeout(() => {
+      this.open = false;
+      this.cdRef.markForCheck();
+    }, this.hoverGrace);
   }
 
   hideAll() {
+    clearTimeout(this.hoverTimer);
     this.open = false;
     this.toggleOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    // A list that was only hovered never took the focus, so there is none to give back.
+    const pressedOpen = this.toggleOpen;
+    this.hideAll();
+    if (pressedOpen) {
+      this.toggleButton?.nativeElement.focus();
+    }
   }
 
   constructor(
@@ -91,6 +133,10 @@ export class MessagesComponent {
     this.cdRef.detectChanges();
   }
 
+  ngOnDestroy() {
+    clearTimeout(this.hoverTimer);
+  }
+
   detectChanges() {
     this.cdRef.detectChanges();
   }
@@ -113,6 +159,8 @@ export class MessagesComponent {
     })
     this.count = this._list.length;
     if (this.count == 0) {
+      // Its button is gone too, so nothing else could close it.
+      this.hideAll();
       this.cdRef.detectChanges();
     }
   }
@@ -120,6 +168,6 @@ export class MessagesComponent {
   clearList() {
     this._list = [];
     this.count = 0;
-    this.open = false;
+    this.hideAll();
   }
 }

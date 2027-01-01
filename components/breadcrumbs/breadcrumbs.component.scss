@@ -1,7 +1,14 @@
+/**
+ * Styles for the breadcrumbs: the path to the current page.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-13
+ * @modified 2026-12-30 by Arik Savage
+ */
 .breadcrumbs-list {
-  margin: 1em 1em 0;
-  padding: 0;
   list-style-type: none;
+  padding: 0;
+  margin: 1em 1em 0;
 }
 
 .breadcrumb {
@@ -9,8 +16,8 @@
   margin: 0 0 1em;
 
   a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 
     &:hover,
     &:focus-visible {

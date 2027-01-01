@@ -1,3 +1,10 @@
+/**
+ * The configuration page: the app's settings, and the values stored in its database.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2027-01-01 by Arik Savage
+ */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LowerCasePipe } from '@angular/common';
@@ -125,6 +132,11 @@ export class ConfigPageComponent extends Page {
         this.app.fetchAppConfig();
       }
     }, () => { this.saving = false; });
+  }
+
+  /** Put back the value in use, before the change is saved. */
+  discard(setting: TetraSetting) {
+    setting.draft = setting.value;
   }
 
   /** Drop this site's value, back to the app's (tetra.json or Tetra's default). */

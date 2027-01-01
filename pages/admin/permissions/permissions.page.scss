@@ -1,10 +1,18 @@
-// Only what a matrix needs; colours, fonts and rules come from the app's
-// theme through Tetra's base styles.
+/**
+ * Styles for the Permissions page.
+ *
+ * Only what a matrix needs; colours, fonts and rules come from the app's
+ * theme through Tetra's base styles.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-11
+ * @modified 2026-12-30 by Arik Savage
+ */
 .permission-matrix {
   .role,
   .grant {
-    text-align: center;
     vertical-align: middle;
+    text-align: center;
   }
 
   .role {
@@ -17,8 +25,8 @@
   }
 
   .permission {
-    font-family: inherit;
     font-weight: normal;
+    font-family: inherit;
   }
 
   .description {

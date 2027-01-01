@@ -1,9 +1,16 @@
-// Panels, buttons and type come from Tetra's base styles and the app's theme.
-
+/**
+ * Styles for the Configuration page.
+ *
+ * Panels, buttons and type come from Tetra's base styles and the app's theme.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 .config-item {
+  padding-left: 1ex;
   margin: 0.5lh 0;
   border-left: 3px solid transparent;
-  padding-left: 1ex;
 
   &.changed {
     border-left-color: var(--warning);
@@ -20,11 +27,11 @@
 
   .meta {
     display: flex;
-    gap: 1ex;
     align-items: center;
+    gap: 1ex;
     margin: 0.25lh 0 0;
-    font-size: 0.8em;
     opacity: 0.7;
+    font-size: 0.8em;
   }
 }
 
@@ -47,8 +54,8 @@
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1ex;
     align-items: baseline;
+    gap: 0 1ex;
   }
 }
 
@@ -56,7 +63,7 @@
   overflow-x: auto;
   padding: .5lh 1ex;
   border: var(--input-border, 1px solid);
-  background: var(--input-background, #fff);
+  background: var(--input-background);
   font-size: .85em;
   white-space: pre;
 }

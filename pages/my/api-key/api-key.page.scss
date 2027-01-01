@@ -1,3 +1,10 @@
+/**
+ * Styles for the page of one API key.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-25
+ * @modified 2026-12-30 by Arik Savage
+ */
 .new-token {
   border-width: 2px;
 }
@@ -14,26 +21,26 @@
   flex: 1 1 20em;
   min-width: 0;
   padding: .4em .6em;
-  overflow-wrap: anywhere;
-  border: var(--input-border, 1px solid #000);
-  background: var(--input-background, #fff);
+  border: var(--input-border);
+  background: var(--input-background);
   font-size: .9em;
+  overflow-wrap: anywhere;
   user-select: all;
 }
 
 .command {
-  margin: 0 0 .75lh;
-  padding: .5em .75em;
   overflow-x: auto;
+  padding: .5em .75em;
+  margin: 0 0 .75lh;
+  border: var(--table-rule);
+  font-size: .85em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  border: var(--table-rule, 1px solid #000);
-  font-size: .85em;
 }
 
 .access {
-  margin: 0 0 .5lh;
   padding-left: 1.25em;
+  margin: 0 0 .5lh;
 }
 
 .refused {

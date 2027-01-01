@@ -1,3 +1,10 @@
+/**
+ * Styles for the page shown when the visitor may not open something.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 .content {
   position: fixed;
   top: 50%;
@@ -6,10 +13,9 @@
 }
 
 .page-title {
+  color: var(--default-text);
   font-size: 5em;
   text-align: center;
-  text-shadow: 1px 1px 1px #000,  -1px 1px 1px #000,  -1px -1px 1px #000,  1px -1px 1px #000;
-  color: #fff;
 }
 
 .error-message {

@@ -1,11 +1,13 @@
-<label class="label">{{label}}</label>
-<ul class="options">
-  <li class="option" *ngFor="let option of options">
-    <label (click)="set(option)">
-      <input class="radio" type="radio" [name]="label" [value]="itemValue(option)" [(ngModel)]="model">
-      <i class="far"
-      [ngClass]="{'fa-circle-dot': itemValue(option) == model, 'fa-circle': itemValue(option) !== model}"></i>
-      {{itemLabel(option)}}
-    </label>
-  </li>
-</ul>
+<fieldset class="group">
+  <legend class="label">{{label}}</legend>
+  <ul class="options">
+    <li class="option" *ngFor="let option of options">
+      <label>
+        <input class="radio" type="radio" [name]="id()" [attr.name]="id()" [value]="itemValue(option)" [ngModel]="model" (ngModelChange)="set(option)">
+        <i class="far" aria-hidden="true"
+        [ngClass]="{'fa-circle-dot': itemValue(option) == model, 'fa-circle': itemValue(option) !== model}"></i>
+        {{itemLabel(option)}}
+      </label>
+    </li>
+  </ul>
+</fieldset>

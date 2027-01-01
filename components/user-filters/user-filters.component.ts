@@ -1,4 +1,11 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+/**
+ * The fields that filter and sort a list of users.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter } from '@angular/core';
 import { FieldTextComponent } from '@tetra/components/field-text/field-text.component';
 import { FieldSelectComponent } from '@tetra/components/field-select/field-select.component';
 import { FieldRadiosComponent } from '@tetra/components/field-radios/field-radios.component';
@@ -11,6 +18,8 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule, FieldTextComponent, FieldSelectComponent, FieldRadiosComponent, FieldMultiSelectComponent],
   templateUrl: './user-filters.component.html',
+  // The fields inside change a moment later, and are only looked at when this is. Angular 22 does not do that by default.
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-filters.component.scss'
 })
 export class UserFiltersComponent {

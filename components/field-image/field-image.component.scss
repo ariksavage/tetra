@@ -1,10 +1,17 @@
+/**
+ * Styles for the image field. Adds to the shared field's.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 @use '../field/field.component';
 
 :host {
   position: relative;
   max-width: 100%;
-  margin:0;
   padding: 0;
+  margin:0;
 }
 
 .preview {
@@ -17,13 +24,13 @@
     left: 0;
     width: 100%;
     height: 100%;
-    border-color: #fff;
-    border-radius: 0;
     padding: 2lh 1em;
-    text-shadow: 2px 2px 0 #000;
-    color: #fff;
-    box-shadow: 2px 2px 4px #000 inset, 2px 2px 4px #000;
     opacity: 0;
+    border-color: var(--overlay-text);
+    border-radius: 0;
+    box-shadow: 2px 2px 4px var(--overlay-shadow) inset, 2px 2px 4px var(--overlay-shadow);
+    color: var(--overlay-text);
+    text-shadow: 2px 2px 0 var(--overlay-shadow);
 
     &:hover,
     &:focus-within {
@@ -33,29 +40,29 @@
 }
 
 input {
+  visibility: hidden;
   position: absolute;
   opacity: 0;
-  visibility: hidden;
 }
 
 .inner-label {
-  position: static;
   display: block;
+  position: static;
   width: 100%;
-  font-size: 1.2em;
-  font-weight: bold;
-  text-align: center;
   opacity: 1;
+  font-weight: bold;
+  font-size: 1.2em;
+  text-align: center;
 }
 
 .drop-zone {
   display: block;
-  box-sizing: border-box;
   max-width: 100%;
   height: 0;
-  border: 2px dashed #000;
-  border-radius: 1lh;
   padding: 2lh 1em;
   padding-bottom: 50%;
+  box-sizing: border-box;
+  border: 2px dashed var(--border-dark);
+  border-radius: 1lh;
   font-size: 1em;
 }

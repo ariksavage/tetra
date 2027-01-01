@@ -1,0 +1,35 @@
+/**
+ * Panels: the boxes pages are laid out in, and small ones beside a name.
+ *
+ *   .panel   a box of content
+ *   .tag     a short label beside a name, eg. a user's status or a built-in role
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(.panel) {
+  display: block;
+  min-width: 0;
+  padding: var(--panel-padding);
+  margin: 0 0 var(--panel-gap);
+  border: var(--panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  color: var(--panel-text);
+
+  > :where(:first-child) {
+    margin-top: 0;
+  }
+}
+
+:where(.tag) {
+  display: inline-block;
+  padding: 0 0.5ex;
+  border: 1px solid var(--border);
+  border-radius: var(--input-radius);
+  font-size: 0.8em;
+  font-family: var(--font-ui);
+  white-space: nowrap;
+}

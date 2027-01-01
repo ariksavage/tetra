@@ -1,6 +1,14 @@
-import { TestBed } from '@angular/core/testing';
+/**
+ * Tests for the configuration page: editing, checking, saving and discarding values.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2027-01-01 by Arik Savage
+ */
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ConfigPageComponent } from './config.page';
+import { AppLayoutComponent } from '@components/app-layout/app-layout.component';
+import { ConfigPageComponent, TetraSetting } from './config.page';
 import { overrideRootServices, rootServiceProviders } from '@tetra/testing/override-providers';
 import { mockCoreService } from '@tetra/services/core.service.mock';
 import { mockAppService } from '@tetra/services/app.service.mock';
@@ -14,6 +22,7 @@ const rows = [
 ];
 
 describe('ConfigPageComponent', () => {
+  let fixture: ComponentFixture<ConfigPageComponent>;
   let page: ConfigPageComponent;
 
   beforeEach(async () => {
@@ -22,9 +31,13 @@ describe('ConfigPageComponent', () => {
         imports: [ConfigPageComponent, RouterTestingModule],
         providers: [...rootServiceProviders],
       })
-    ).compileComponents();
+    )
+      // The app's own header and menus are not what is tested here
+      .overrideComponent(ConfigPageComponent, { remove: { imports: [AppLayoutComponent] } })
+      .compileComponents();
     jest.clearAllMocks();
-    page = TestBed.createComponent(ConfigPageComponent).componentInstance;
+    fixture = TestBed.createComponent(ConfigPageComponent);
+    page = fixture.componentInstance;
     page.setConfig(rows.map((r) => ({ ...r })));
   });
 
@@ -64,5 +77,19 @@ describe('ConfigPageComponent', () => {
     page.config.find((c) => c.key === 'session_expires_days')!.value = 5;
     page.config.find((c) => c.key === 'opts')!.value = '{bad';
     expect(page.canSave()).toBe(false);
+  });
+
+  it('puts a setting back when its change is discarded', () => {
+    const setting: TetraSetting = {
+      path: 'header.longTitle', label: 'Long titles', description: '', value_type: 'text', options: null, minimum: null,
+      value: 'wrap', source: 'tetra', app_value: 'wrap', app_source: 'tetra',
+    };
+    page.setSettings([setting]);
+    page.settings[0].draft = 'truncate';
+    fixture.detectChanges();
+    const discard = [...fixture.nativeElement.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Discard');
+    discard.click();
+    expect(page.settings[0].draft).toBe('wrap');
+    expect(page.settingChanged(page.settings[0])).toBe(false);
   });
 });

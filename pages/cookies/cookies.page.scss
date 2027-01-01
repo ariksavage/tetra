@@ -1,9 +1,16 @@
+/**
+ * Styles for the Cookies page.
+ *
+ * @author   Arik Savage
+ * @since    2026-12-26
+ * @modified 2026-12-30 by Arik Savage
+ */
 .cookies-page {
   display: grid;
   gap: var(--panel-gap, 1lh);
   max-width: 50em;
-  margin: 0 auto;
   padding: 1lh 1rem;
+  margin: 0 auto;
 
   p {
     margin: 0 0 .5lh;
@@ -28,10 +35,10 @@
 
 .cookies-list {
   display: grid;
-  gap: .5lh;
-  margin: 0;
-  padding: 0;
   list-style: none;
+  gap: .5lh;
+  padding: 0;
+  margin: 0;
 }
 
 .cookie-name {

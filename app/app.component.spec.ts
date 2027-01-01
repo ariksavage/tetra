@@ -1,5 +1,13 @@
+/**
+ * Tests the root component: its settings, the page title and logging out.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
+import { of } from 'rxjs';
 import { TetraAppComponent } from './app.component';
 import { CoreService } from '@tetra/services/core.service';
 import { AppService } from '@tetra/services/app.service';
@@ -37,7 +45,6 @@ describe('TetraAppComponent', () => {
   });
 
   it('should update config from appService', () => {
-    const { of } = require('rxjs');
     mockAppService.getConfig.mockReturnValue(of({ name: 'My App' }));
     const fixture = TestBed.createComponent(TetraAppComponent);
     fixture.detectChanges();
@@ -45,7 +52,6 @@ describe('TetraAppComponent', () => {
   });
 
   it('should update pageTitle from appService', () => {
-    const { of } = require('rxjs');
     mockAppService.getPageTitle.mockReturnValue(of('New Page Title'));
     const fixture = TestBed.createComponent(TetraAppComponent);
     fixture.detectChanges();

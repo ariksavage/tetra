@@ -1,35 +1,22 @@
+/**
+ * Styles for the messages: the list, its button and the toasts.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2027-01-01 by Arik Savage
+ */
+@use '../../styles/flat-icon';
+
 :host {
   justify-self: flex-end;
   margin-left: auto;
 }
 
 .messages-toggle {
-  // Centre the icon exactly (flex ignores the template's stray spaces).
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @extend %flat-icon;
+
   position: relative;
   z-index: 15;
-  border: none;
-  font-size: 1em;
-
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 0;
-
-    // display: none;
-    z-index: -10;
-    width: 100%;
-    height: 400%;
-  }
 
   .badge {
     position: absolute;
@@ -38,11 +25,11 @@
     width: 1.5em;
     border: 1px solid var(--color-secondary);
     border-radius: 100%;
+    background: var(--color-accent);
+    color: var(--color-secondary);
     font-size: .5em;
     line-height: 1.5em;
     text-align: center;
-    color: var(--color-secondary);
-    background: var(--color-accent);
   }
 }
 
@@ -62,14 +49,15 @@
 // beside it reach the page underneath.
 .toast {
   display: flex;
-  gap: 1ex;
   align-items: flex-start;
+  gap: 1ex;
+  padding: 0 1em;
+  margin: 1lh 0;
   border: 1px solid var(--border-dark);
   border-left-width: 6px;
-  padding: .5lh 1ex .5lh 1em;
-  background: var(--body-light, #fff);
-  color: var(--default-text);
+  background: var(--body-light);
   box-shadow: 4px 4px 0 var(--border-dark);
+  color: var(--default-text);
   pointer-events: auto;
 
   &.error {
@@ -87,18 +75,12 @@
 }
 
 .dismiss-btn {
-  flex: 0 0 auto;
-  border: 0;
-  padding: .1lh .6ex;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+  @extend %flat-icon;
 
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
+  flex: 0 0 auto;
+  padding: .1lh .6ex;
+  cursor: pointer;
+  color: inherit;
 }
 
 @keyframes toast-in {
@@ -109,33 +91,82 @@
 }
 
 .messages-inner {
+  // Without this, the keyboard and screen readers still find the buttons in the closed list.
+  visibility: hidden;
   position: absolute;
+  overflow: hidden;
   top: 100%;
   right: 0;
-  z-index: 15;
+  z-index: 50; // over anything on the page, under the site menu
+
+  // A third of the screen, but never too narrow to read
+  width: clamp(16em, 33vw, 500px);
   max-height: 0;
-  background: #fff;
-  overflow: hidden;
-  transition: maxheight .3s;
+  box-sizing: border-box;
+  background: var(--panel-background);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: max-height .3s, visibility .3s;
+  }
+
+  @media (width <= 600px) {
+    width: 100%;
+  }
 
   &.open {
+    visibility: visible;
+    overflow-y: auto;
     max-height: 40vh;
     border: 1px solid var(--color-accent);
   }
 }
 
-.messages {
-  margin: 0;
-  padding: 0 0 1lh;
-  list-style-type: none;
+.dismiss-all {
+  margin: .5lh .5em 0;
 }
 
-.message,
-.none {
-  margin: 1lh 0;
-  padding: 0 1em;
+.messages {
+  display: grid;
+  list-style-type: none;
+  gap: .5lh;
+  padding: .5lh .5em;
+  margin: 0;
 
-  + .message {
-    margin: 0 0 1lh;
+  // The button that dismisses a message is the left edge of its box. It comes
+  // last in the markup, so that screen readers read the message first.
+  .message {
+    display: grid;
+    grid-template: "dismiss text" auto "dismiss date" auto / auto 1fr;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: var(--body);
+    color: var(--default-text);
   }
+
+  .message-text {
+    grid-area: text;
+    padding: .25lh .75em 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .date {
+    grid-area: date;
+    padding: 0 .9375em .25lh; // lines up with the larger text above
+    margin: 0;
+    font-size: .8em;
+  }
+
+  .dismiss-btn {
+    grid-area: dismiss;
+    height: auto;
+    padding: 0 .75em;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+  }
+}
+
+.none {
+  padding: 0 1em;
+  margin: 1lh 0;
 }

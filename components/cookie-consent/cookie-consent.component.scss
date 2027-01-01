@@ -1,21 +1,29 @@
-// Sits over the bottom of the page until answered. Its colours are the theme's,
-// so it matches the app (--panel-*, --primary for the link).
+/**
+ * Styles for the cookie banner.
+ *
+ * Sits over the bottom of the page until answered. Its colours are the theme's,
+ * so it matches the app (--panel-*, --primary for the link).
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 .consent-banner {
   position: fixed;
+  overflow: auto;
   right: 1rem;
   bottom: 1rem;
   left: 1rem;
   z-index: 1000;
   max-width: 50em;
   max-height: calc(100dvh - 2rem);
-  margin: 0 auto;
-  border: var(--panel-border, 1px solid #8a8a8a);
-  border-radius: var(--panel-radius, 4px);
   padding: .75lh 1.25em;
-  color: var(--panel-text, #1f1f1f);
-  background: var(--body, #fff);
-  box-shadow: var(--panel-shadow, none), 0 .25em 1em rgb(0 0 0 / 30%);
-  overflow: auto;
+  margin: 0 auto;
+  border: var(--panel-border);
+  border-radius: var(--panel-radius, 4px);
+  background: var(--body);
+  box-shadow: var(--panel-shadow), 0 .25em 1em var(--shadow-color);
+  color: var(--panel-text);
 }
 
 .consent-title {
@@ -27,8 +35,8 @@
   margin: 0 0 .5lh;
 
   a {
-    font-weight: bold;
     color: inherit;
+    font-weight: bold;
   }
 }
 

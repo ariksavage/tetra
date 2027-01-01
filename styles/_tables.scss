@@ -1,0 +1,40 @@
+/**
+ * Tables of records.
+ *
+ *   .data-table   the table; .number and .actions are cells in it
+ *   .table-wrap   goes around it, so a wide one scrolls
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(.table-wrap) {
+  position: relative;
+  overflow-x: auto;
+}
+
+:where(.data-table) {
+  width: 100%;
+  border-collapse: collapse;
+
+  :where(th, td) {
+    vertical-align: top;
+    padding: 0.3lh 0.5em;
+    border-bottom: var(--table-rule);
+    text-align: left;
+  }
+
+  :where(th) {
+    background: var(--table-head-background);
+    font-family: var(--font-ui);
+  }
+
+  :where(.number) {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  :where(.actions) {
+    white-space: nowrap;
+  }
+}

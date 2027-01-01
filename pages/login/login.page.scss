@@ -1,13 +1,20 @@
+/**
+ * Styles for the login page.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-31 by Arik Savage
+ */
 .login-form {
   position: fixed;
   top: 50%;
   left: 50%;
   width: 90vw;
   max-width: 400px;
-  border: 1px solid #000;
   padding: 1lh 1em;
-  background: #fff;
-  box-shadow: 1ex 1ex 1em #000;
+  border: var(--panel-border);
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow), 1ex 1ex 1em var(--shadow-color);
   transform: translate(-50%, -50%);
 }
 
@@ -18,15 +25,16 @@
 
   // Fixed line height so the label offset below (1lh of padding on the field) is predictable.
   .field {
-    font-size: 1rem;
+    font-size: var(--input-font-size);
     line-height: 1.2;
   }
 
   ::ng-deep .input {
-    font-family: inherit; // same face as the label, so baselines match
-    font-size: 1rem;
+    font-size: var(--input-font-size);
     line-height: var(--input-line-height);
+    font-family: inherit; // same face as the label, so baselines match
   }
+
   // The label's placement (inside the empty field, above once focused or
   // filled) comes from the field component, using the padding set above.
 }
@@ -34,8 +42,8 @@
 .login-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: .5lh 1em;
 }
 
@@ -49,5 +57,5 @@
 }
 
 .login-error {
-  color: #b00020;
+  color: var(--danger);
 }

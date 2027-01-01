@@ -1,0 +1,88 @@
+/**
+ * The site's header.
+ *
+ *   header.site-header        the header: its title, then the rest
+ *     .site-title             the site's name or logo
+ *     .site-header-main       the menu and icons, kept together: beside the
+ *                             title while they fit, below it when they don't
+ *                             (a narrow phone, or a long site name)
+ *       nav.site-menu         the main menu (components/site-menu); collapsed
+ *                             to its menu button, it comes last
+ *       .header-tools         messages, the account menu and other icons,
+ *                             at the right edge
+ *   header.site-header.title-truncate
+ *                             one row: the title is cut short with an
+ *                             ellipsis instead (tetra.json's
+ *                             "header": {"longTitle": "truncate"}, applied by
+ *                             components/site-header)
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(.site-header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25lh 1.5em;
+}
+
+:where(.site-title) {
+  flex: 0 1 auto;
+}
+
+// Starts with no width of its own and grows to fill the line, so it only
+// wraps below the title when even its narrowest (the menu button and icons,
+// or the longest menu link) doesn't fit beside it.
+:where(.site-header-main) {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .5em 1.5em;
+  min-width: min-content;
+
+  > :where(nav) {
+    flex: 1 1 auto;
+
+    &:where(.site-menu.collapsed) {
+      flex: 0 0 auto;
+      order: 1;
+    }
+  }
+}
+
+:where(.header-tools) {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .5em;
+  margin-left: auto;
+}
+
+// One row, the title giving way ("header": {"longTitle": "truncate"} in
+// tetra.json): the title starts from no width of its own and takes whatever
+// the menu and icons leave, cut short with an ellipsis. The menu and icons
+// still drop below it if even the title's smallest (a logo) and they don't fit.
+:where(.site-header.title-truncate) {
+  > :where(.site-title) {
+    overflow: hidden;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    // A title inside a wrapper (eg. a logo, then the page's heading)
+    :where(h1, h2, .page-title) {
+      overflow: hidden;
+      min-width: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  > :where(.site-header-main) {
+    flex: 0 1 auto;
+  }
+}

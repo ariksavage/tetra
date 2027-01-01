@@ -1,17 +1,17 @@
+/**
+ * Styles for the rich text field, over TinyMCE's own.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-31 by Arik Savage
+ */
 /* stylelint-disable selector-class-pattern */
 @use '../field/field.component';
 
 editor,
 textarea {
-  width: 100%;
   overflow: auto;
-}
-
-button {
-  &::before,
-  &::after {
-    display: none !important;
-  }
+  width: 100%;
 }
 
 :host {
@@ -22,12 +22,12 @@ button {
   &.inline {
     // Not the base field's inline flex row: as a flex item, an empty editor shrinks to nothing
     display: block;
-    margin: 0;
     padding-top: 0;
+    margin: 0;
 
     // The toolbar appears here while the content has focus
     .inline-toolbar {
-      font-size: 1rem;
+      font-size: var(--input-font-size);
 
       ::ng-deep .tox-tinymce-inline {
         margin-top: .5lh;
@@ -43,7 +43,7 @@ button {
 
       &:hover,
       &:focus {
-        outline-color: #ccc;
+        outline-color: var(--border);
       }
 
       // placeholder shown by the editor while empty
@@ -57,7 +57,7 @@ button {
     .tox-tinymce {
       border: 1px solid transparent;
       border-radius: 4px;
-      box-shadow: none !important;
+      box-shadow: none;
       transition: border-color 0.2s ease;
 
       .tox-editor-header {
@@ -72,14 +72,14 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: transparent !important;
+        background: transparent;
         transition: background 0.2s ease;
       }
     }
 
     // Hover state
     div:hover .tox-tinymce {
-      border-color: var(--border, #ccc);
+      border-color: var(--border);
 
       .tox-editor-header {
         opacity: 1;
@@ -88,13 +88,13 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background);
       }
     }
 
     // Focus state via class
-    div.is-focused .tox-tinymce {
-      border-color: var(--border, #ccc);
+    .is-focused .tox-tinymce {
+      border-color: var(--border);
 
       .tox-editor-header {
         opacity: 1;
@@ -103,7 +103,7 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background);
       }
     }
   }
@@ -117,8 +117,8 @@ button {
   &.boxed ::ng-deep {
     .tox-tinymce,
     div:hover .tox-tinymce,
-    div.is-focused .tox-tinymce {
-      border: var(--input-border, 1px solid #ccc);
+    .is-focused .tox-tinymce {
+      border: var(--input-border);
       border-radius: var(--input-radius, 3px);
 
       .tox-editor-header {
@@ -128,11 +128,11 @@ button {
 
       .tox-edit-area,
       .tox-edit-area__iframe {
-        background: var(--input-background, #fff) !important;
+        background: var(--input-background);
       }
     }
 
-    div.is-focused .tox-tinymce {
+    .is-focused .tox-tinymce {
       outline: var(--focus-ring, 2px solid currentColor);
       outline-offset: 1px;
     }

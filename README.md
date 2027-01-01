@@ -24,7 +24,9 @@ moved over.
 | `migrations/` | Tetra's own migrations, such as its base tables. |
 | `app/`, `classes/`, `components/`, `guards/`, `pages/`, `services/`, `testing/` | The Angular half, imported as `@tetra/...`. |
 | `styles/_theme.scss` | Default values for every CSS variable Tetra's components read. |
-| `styles/_base.scss` | Base styles for forms, inputs, buttons, tables and panels, built on the theme. |
+| `styles/_base.scss` | Loads the base styles, built on the theme. Each kind of element has its own file beside it: `_type`, `_buttons`, `_forms`, `_panels`, `_tables`, `_header`, plus `_helpers` and `_admin` (Tetra's own pages). |
+| `styles/_flat-icon.scss` | An icon-only button with no border or background, for components to share. |
+| `styles/_backdrop.scss` | What dims and blurs the page behind a dialog. Its color is `--backdrop`. |
 | `tetra.schema.json` | Every Tetra Config setting (`tetra.json`), with its default. |
 | `scripts/check-tetra-json.mjs` | Checks an app's `tetra.json` against the schema. |
 
@@ -174,6 +176,18 @@ A migration is a class with `isComplete()` and `execute()`, in a file named
 `{timestamp}-{ClassName}.migration`. `php tetra/core/cli/maintenance.php` runs Tetra's
 `migrations/` first, then the app's, skipping any that are already complete, so every
 migration must be safe to meet again.
+
+## Checks
+
+Tetra keeps its own settings for its styles, templates and file dates. They come from the shared
+[harness](https://github.com/ariksavage/harness), and only warn. Tetra has no packages of its own,
+so run them from the root of an app that has the tools. Thyme does.
+
+| Command | Checks |
+| --- | --- |
+| `npx stylelint "tetra/**/*.scss"` | Styles: named colours and sizes, and the order of properties |
+| `npx eslint tetra` | Templates: accessibility, and no behaviour in the markup |
+| `cd tetra && node scripts/docblock-dates.mjs` | `@modified` dates that are out of date |
 
 ## Changing Tetra from an app
 

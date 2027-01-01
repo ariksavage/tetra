@@ -1,0 +1,46 @@
+/**
+ * Tetra's own pages (admin, account): a readable width, centred.
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+// The gap spaces its panels, whatever margins an app gives .panel.
+:where(.tetra-admin) {
+  display: grid;
+  gap: var(--panel-gap);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 64em;
+  margin-inline: auto;
+
+  > :where(*) {
+    margin-block: 0;
+  }
+
+  :where(form:not(.panel, .form-grid, .filters)) {
+    display: grid;
+    gap: var(--panel-gap);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(input.link) {
+    width: 100%;
+  }
+
+  :where(.panel h2) {
+    margin-top: 0;
+  }
+}
+
+:where(.breadcrumb) {
+  margin: 0 0 0.75lh;
+  font-family: var(--font-ui);
+}
+
+:where(.page-actions) {
+  margin: 0 0 0.75lh;
+}
+
+:where(.danger-zone) {
+  border-color: var(--danger);
+}

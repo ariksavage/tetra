@@ -65,14 +65,17 @@
               <h3>{{group.label}}</h3>
               <ul class="checkbox-list">
                 @for (p of group.permissions; track p.id) {
-                  <li><label class="checkbox-label" [title]="p.description">
-                    @if (isInherited(p.id)) {
-                      <input type="checkbox" [name]="'perm-' + p.id" [ngModel]="true" disabled>
-                    } @else {
-                      <input type="checkbox" [name]="'perm-' + p.id" [ngModel]="permissions.has(p.id)" (ngModelChange)="toggle(permissions, p.id, $event)">
-                    }
-                    {{p.title}} <span class="muted">({{p.action}})</span>
-                  </label></li>
+                  <li>
+                    <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -- its field is inside the label, where this check cannot see into an @if -->
+                    <label class="checkbox-label" [title]="p.description">
+                      @if (isInherited(p.id)) {
+                        <input type="checkbox" [name]="'perm-' + p.id" [ngModel]="true" disabled>
+                      } @else {
+                        <input type="checkbox" [name]="'perm-' + p.id" [ngModel]="permissions.has(p.id)" (ngModelChange)="toggle(permissions, p.id, $event)">
+                      }
+                      {{p.title}} <span class="muted">({{p.action}})</span>
+                    </label>
+                  </li>
                 }
               </ul>
             }

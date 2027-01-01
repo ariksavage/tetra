@@ -1,0 +1,64 @@
+/**
+ * Buttons, and links that look like one (class "button").
+ *
+ *   .icon         an icon-only button; its icon is centred
+ *   .primary      the main action; a submit button is one by itself
+ *   .danger       deletes or cannot be undone
+ *   .button-row   buttons side by side
+ *
+ * @author   Arik Savage
+ * @since    2026-12-30
+ * @modified 2026-12-30 by Arik Savage
+ */
+:where(button, .button) {
+  display: inline-block;
+  padding: var(--button-pad);
+  cursor: pointer;
+  border: var(--button-border);
+  border-radius: var(--button-radius);
+  background: var(--btn-secondary);
+  box-shadow: var(--button-shadow);
+  color: var(--btn-secondary-text);
+  font: inherit;
+  font-weight: bold;
+  font-family: var(--font-ui);
+  text-decoration: none;
+
+  // The icon always sits in the exact centre. Flex also ignores the stray
+  // spaces a template leaves around it.
+  &:where(.icon) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &:where(.primary, [type="submit"]) {
+    background: var(--btn-primary);
+    color: var(--btn-primary-text);
+  }
+
+  &:where(.danger) {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: var(--danger-text);
+  }
+
+  // A link cannot be disabled, only say that it is
+  &:where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+:where(.button-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0.75lh 0 0;
+}

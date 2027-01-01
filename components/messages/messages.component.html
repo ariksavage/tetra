@@ -1,10 +1,10 @@
 @if (count > 0) {
-  <button type="button" class="messages-toggle icon" (click)="toggle()" (mouseover)="show()" (mouseout)="hide()" [attr.aria-expanded]="open || toggleOpen" [attr.aria-label]="count + (count == 1 ? ' message' : ' messages')">
+  <button #toggleButton type="button" class="messages-toggle icon" (click)="toggle()" (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()" [attr.aria-expanded]="open || toggleOpen" [attr.aria-label]="count + (count == 1 ? ' message' : ' messages')">
     <i class="fa-solid fa-message" aria-hidden="true"></i>
     <span class="badge" aria-hidden="true">{{count}}</span>
   </button>
 }
-<div class="messages-inner" [ngClass]="{'open': open || toggleOpen}">
+<div class="messages-inner" [ngClass]="{'open': open || toggleOpen}" (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()">
   @if (count > 1) {
     <button type="button" class="dismiss-all" (click)="clearList()">Dismiss all</button>
   }
@@ -36,5 +36,6 @@
 </div>
 
 @if (open || toggleOpen) {
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- Escape closes it too -->
   <div class="backdrop" (click)="hideAll()"></div>
 }

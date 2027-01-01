@@ -1,14 +1,23 @@
-import { Component } from '@angular/core';
+/**
+ * A side menu of the app's pages, loaded from the server.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-13
+ * @modified 2026-12-30 by Arik Savage
+ */
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CoreService } from '@tetra/services/core.service';
 import {  AppService  } from '@tetra/services/app.service';
 
 @Component({
-		standalone: true,
+    standalone: true,
     selector: 'nav.app-menu',
     imports: [CommonModule],
     templateUrl: './app-menu.component.html',
+    // The items arrive later, from the server. Angular 22 does not look for such changes by default.
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app-menu.component.scss'
 })
 export class AppMenuComponent {

@@ -1,14 +1,29 @@
+/**
+ * Styles for the radio buttons field. Adds to the shared field's.
+ *
+ * @author   Arik Savage
+ * @since    2025-04-15
+ * @modified 2027-01-01 by Arik Savage
+ */
 @use '../field/field.component';
 
-.options {
-  margin: 0;
+.group {
+  min-width: 0;
   padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.options {
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 .option {
-  margin-bottom: .5lh;
+  position: relative;
   padding: .5lh 1ex;
+  margin-bottom: .5lh;
   cursor: pointer;
   border-bottom: 1px solid var(--border);
 
@@ -16,8 +31,15 @@
     margin: 0;
     border-bottom: 0;
   }
+
+  &:has(.radio:focus-visible) {
+    outline: var(--focus-ring);
+  }
 }
 
+// Drawn as an icon. The real one is only see-through: with display: none the
+// keyboard could not reach it.
 .radio {
-  display: none;
+  position: absolute;
+  opacity: 0;
 }

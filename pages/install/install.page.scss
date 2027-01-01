@@ -1,17 +1,23 @@
+/**
+ * Styles for the install page.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2026-12-30 by Arik Savage
+ */
 :host {
 	display: grid;
 	gap: 1lh 2em;
 	grid-template-columns: repeat( auto-fit, minmax(450px, 1fr) );
 	padding: 1lh 1em;
-	background: #000;
 }
 
 section {
-	border: 1px solid #000;
-	border-radius: 2em;
 	padding: 1lh 1em;
-	background: #ddd;
-	box-shadow: 0 2px 1lh #000 inset;
+	border: var(--panel-border);
+	border-radius: 2em;
+	background: var(--panel-background);
+	box-shadow: var(--panel-shadow);
 
 	h2 {
 		flex: 0 0 100%;

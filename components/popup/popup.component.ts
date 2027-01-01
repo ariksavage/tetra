@@ -1,4 +1,12 @@
-import { Component, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+/**
+ * A popup window over the page, with a header, content and footer. Its button
+ * opens it, unless the page does; its X, a click outside or Escape closes it.
+ *
+ * @author   Arik Savage
+ * @since    2025-01-13
+ * @modified 2027-01-01 by Arik Savage
+ */
+import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -17,6 +25,7 @@ export class PopupComponent {
   @ViewChild('popupWindow') popupWindow: ElementRef = {} as ElementRef;
   @ViewChild('popupBackDrop') backdrop: ElementRef = {} as ElementRef;
   @Input() button: boolean = true;
+  @ViewChild('toggleButton') private toggleButton?: ElementRef<HTMLButtonElement>;
 
   ngOnInit(){
     this.id = 'popup-';
@@ -46,6 +55,14 @@ export class PopupComponent {
       counter += 1;
     }
     return result;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.open) {
+      this.toggle();
+      this.toggleButton?.nativeElement.focus();
+    }
   }
 
   toggle() {

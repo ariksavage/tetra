@@ -1,63 +1,77 @@
-%open-dropdown {
-  max-height: 80vh;
+/**
+ * Styles for the account menu.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-10
+ * @modified 2027-01-01 by Arik Savage
+ */
+@use '../../styles/flat-icon';
+
+/** The menu while it shows. A mixin, because Sass cannot extend from inside a media query. */
+@mixin open-dropdown {
+  visibility: visible;
   overflow-y: auto;
-  border: var(--panel-border, 1px solid #000);
+  max-height: 80vh;
   padding: .3lh 1ex;
+  border: var(--panel-border);
 }
 
 :host {
-  z-index: 20;
+  z-index: 50; // over anything on the page, under the site menu
 
-  &:hover {
-    .dropdown-content {
-      @extend %open-dropdown;
+  // A tap also counts as hovering, and on a small screen only the button opens the menu.
+  @media (hover: hover) and (width > 600px) {
+    &:hover:not(.dismissed) {
+      .dropdown-content {
+        @include open-dropdown;
+      }
     }
   }
 }
 
 .toggle {
-  // Centre the icon exactly (flex ignores the template's stray spaces).
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-end;
-  border: none;
-  font-size: 1em;
-  background: transparent;
+  @extend %flat-icon;
 
-  &:hover,
-  &:focus-visible {
-    background: var(--flat-icon-hover-background, transparent);
-    color: var(--flat-icon-hover-color, inherit);
-  }
+  align-self: flex-end;
 }
 
 .dropdown {
   &.open {
     .dropdown-content {
-      @extend %open-dropdown;
+      @include open-dropdown;
     }
   }
 }
 
 .dropdown-content {
+  display: block;
+
+  // Without this, the keyboard and screen readers still find the links in the closed menu.
+  visibility: hidden;
   position: absolute;
+  overflow: hidden;
   top: 100%;
   right: 0;
-  display: block;
+
+  // A third of the screen, but never too narrow to read
+  width: clamp(16em, 33vw, 500px);
   max-height: 0;
   padding: 0 1ex;
-  background: var(--panel-background, #fff);
-  color: var(--panel-text, inherit);
+  box-sizing: border-box;
+  background: var(--panel-background);
   box-shadow: var(--panel-shadow, none);
-  overflow: hidden;
-  transition: max-height .3s, padding .3s;
+  transition: max-height .3s, padding .3s, visibility .3s;
+  color: var(--panel-text, inherit);
+
+  @media (width <= 600px) {
+    width: 100%;
+  }
 }
 
 .dropdown-list {
-  margin: 0;
-  padding: 0;
   list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 .dropdown-item {
@@ -70,9 +84,9 @@
 }
 
 .dropdown-group {
-  margin-top: .75lh;
   padding-top: .5lh;
-  border-top: var(--table-rule, 1px solid #000);
+  margin-top: .75lh;
+  border-top: var(--table-rule);
 
   .dropdown-item {
     margin-top: .25lh;
@@ -81,10 +95,10 @@
 
 .dropdown-heading {
   display: block;
-  font-family: var(--font-ui, inherit);
-  font-size: .8em;
+  opacity: .75;
   font-weight: bold;
+  font-size: .8em;
+  font-family: var(--font-ui, inherit);
   text-transform: uppercase;
   letter-spacing: .05em;
-  opacity: .75;
 }

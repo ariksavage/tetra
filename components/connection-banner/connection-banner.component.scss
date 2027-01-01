@@ -1,19 +1,26 @@
+/**
+ * Styles for the banner that shows when the connection is lost.
+ *
+ * @author   Arik Savage
+ * @since    2026-11-23
+ * @modified 2026-12-30 by Arik Savage
+ */
 :host {
   display: contents;
 }
 
 .connection-banner {
+  display: flex;
   position: sticky;
   top: 0;
   z-index: 1000;
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: .25lh 1em;
   padding: .4lh 1em;
-  background: #b00020;
-  color: #fff;
+  background: var(--danger);
+  color: var(--danger-text);
   font-family: var(--font-ui, sans-serif);
 
   p {
@@ -22,7 +29,7 @@
 
   code {
     padding: 0 .4ex;
-    background: rgba(0, 0, 0, .3);
+    background: var(--shade);
     color: inherit;
   }
 
@@ -32,18 +39,18 @@
 
   button {
     flex: none;
-    border: 2px solid #fff;
-    background: transparent;
-    color: #fff;
-    box-shadow: none;
     cursor: pointer;
+    border: 2px solid var(--danger-text);
+    background: transparent;
+    box-shadow: none;
+    color: var(--danger-text);
 
     &:disabled {
       opacity: .7;
     }
 
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--danger-text);
       outline-offset: 2px;
     }
   }
